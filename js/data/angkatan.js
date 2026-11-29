@@ -50,8 +50,8 @@ const ANGKATAN = {
     }
   ],
   slides: [
-    { src: 'foto/header-1-alumni.jpg', alt: 'Alumnus SMPT Ar-Rasyid Angkatan 8', pos: '50% 55%' },
-    { src: 'foto/header-2-studytour.jpg', alt: 'Study Tour Angkatan VIII SMP Tahfidz Ar-Rasyid di Museum Geologi', pos: '50% 62%' }
+    { src: 'foto/header/header-1-alumni.jpg', alt: 'Alumnus SMPT Ar-Rasyid Angkatan 8', pos: '50% 55%' },
+    { src: 'foto/header/header-2-studytour.jpg', alt: 'Study Tour Angkatan VIII SMP Tahfidz Ar-Rasyid di Museum Geologi', pos: '50% 62%' }
   ],
 
   fotoTentang: [img('tentang1', 900, 600), img('tentang2', 900, 600)]

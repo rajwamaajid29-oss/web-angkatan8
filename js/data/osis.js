@@ -1,5 +1,6 @@
 // Struktur OSIS Angkatan GENERATION X8 (Ikhwan & Akhwat)
-// Ganti nama & foto di sini. Foto: img('seed') = placeholder, atau tulis 'foto/nama.jpg'.
+// Ganti nama & foto di sini. Foto: img('seed') = placeholder, atau tulis path asli:
+// 'foto/santri-ikhwan/nama.jpg' (putra) atau 'foto/santri-akhwat/nama.jpg' (putri).
 
 const BIDANG_OSIS = [
   // [nama bidang, jumlah sekbid]

@@ -994,6 +994,15 @@ h3 {
   background-color: #ede8df;
 }
 
+.wali-card[data-wali] {
+  cursor: zoom-in;
+}
+
+.wali-card[data-wali]:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 3px;
+}
+
 .wali-photo img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -1242,7 +1251,11 @@ h3 {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center 20%; /* fokus ke wajah */
+  object-position: var(--fx, 50%) var(--fy, 20%); /* fokus ke wajah */
+  /* opsional per santri lewat field "fokus" di file data: { x, y, zoom } */
+  transform-origin: var(--fx, 50%) var(--fy, 20%);
+  scale: var(--fz, 1);
+  translate: 0 var(--fty, 0%); /* geser vertikal (negatif = naik) bila wajah tertutup nama */
   transition: transform 500ms var(--ease-out);
 }
 
@@ -2067,6 +2080,14 @@ h3 {
   align-items: center;
 }
 
+.lb-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
 .lb-stage img {
   max-height: 64vh;
   width: auto;
@@ -2074,6 +2095,18 @@ h3 {
   object-fit: contain;
   border-radius: var(--radius-sm);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8);
+}
+
+.lb-photo.is-face img {
+  max-height: 76vh;
+  width: auto;
+  max-width: min(92vw, 560px);
+  object-fit: contain;
+}
+
+/* Portrait: tampil utuh (tanpa crop) dengan sudut membulat */
+.lb-photo.is-face.is-portrait img {
+  border-radius: 14px;
 }
 
 .lb-stage figcaption {
@@ -2271,6 +2304,18 @@ h3 {
   border: 4px solid #ffffff;
   background-color: #ede8df;
   box-shadow: 0 0 0 2px var(--gold), 0 10px 28px rgba(0, 0, 0, 0.22);
+  transition: transform var(--duration-quick), box-shadow var(--duration-quick);
+}
+
+.modal-avatar-box.is-clickable {
+  cursor: zoom-in;
+}
+
+.modal-avatar-box.is-clickable:hover,
+.modal-avatar-box.is-clickable:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px var(--gold), 0 14px 32px rgba(0, 0, 0, 0.28);
+  outline: none;
 }
 
 .modal-avatar-box img {
@@ -2883,4 +2928,75 @@ footer h3, .footer-brand {
 
   /* titik navigasi didekatkan ke konten */
   .dots { bottom: 26px; }
+}
+
+/* Foto santri/wali portrait di HP: besar, di tengah layar, dengan jarak kiri-kanan.
+   Foto landscape tidak terpengaruh (tidak memakai kelas .is-member-portrait). */
+@media (max-width: 600px) {
+  /* header melayang di atas, supaya foto + nama tepat di tengah layar */
+  .lb.is-member-portrait .lb-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    height: 48px;
+    border-bottom: 0;
+    padding: 0 12px;
+    background: transparent;
+  }
+
+  .lb.is-member-portrait {
+    justify-content: center;
+  }
+
+  .lb.is-member-portrait .lb-stage {
+    padding: 0 16px; /* jarak kiri & kanan */
+    flex: 1 1 auto;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lb.is-member-portrait .lb-stage figure {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+  }
+
+  /* SEMUA foto santri (portrait maupun landscape) memakai bingkai 3:4 yang sama,
+     jadi ukurannya besar dan seragam. Bagian yang berlebih di-crop mengikuti
+     wajah lewat field "fokus" di data santri (x, y). */
+  .lb-photo.is-face img {
+    width: min(calc(100vw - 32px), calc((100vh - 150px) * 0.75));
+    width: min(calc(100vw - 32px), calc((100dvh - 150px) * 0.75));
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .lb.is-member-portrait .lb-stage figcaption {
+    width: 100%;
+    margin-top: 0;
+    padding: 14px 0 0;
+    background: transparent;
+  }
+
+  .lb.is-member-portrait .lb-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .lb.is-member-portrait .lb-meta {
+    font-size: 0.85rem;
+  }
+
+  /* tombol panah tidak dipakai untuk foto tunggal */
+  .lb.is-member-portrait .lb-arrow { display: none; }
 }

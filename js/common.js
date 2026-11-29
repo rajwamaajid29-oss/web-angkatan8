@@ -13,6 +13,14 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
 
+/* Fokus foto kartu santri (opsional): fokus: { x: 50, y: 30, zoom: 1.8, geser: -10 }
+   x & y = posisi wajah dalam persen, zoom = perbesaran, geser (opsional) = naik/turun dalam persen. Tanpa field ini foto tampil standar. */
+const fokusStyle = m => {
+  const f = m && m.fokus;
+  if (!f) return '';
+  return ` style="--fx:${+f.x || 50}%;--fy:${+f.y || 20}%;--fz:${+f.zoom || 1};--fty:${+f.geser || 0}%"`;
+};
+
 /* Signature SVG: Rub el Hizb (Bintang 8 Islami) */
 const STAR_SVG = `<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 3.6 4.4-.8.8 4.4 3.6 2.6-3.6 2.6-.8 4.4-4.4-.8-2.6 3.6-2.6-3.6-4.4.8-.8-4.4-3.6-2.6 3.6-2.6.8-4.4 4.4.8z"/></svg>`;
 
@@ -21,7 +29,8 @@ const PAGE_TITLES = {
   home: 'Beranda',
   organisasi: 'Struktur Organisasi OSIS',
   prestasi: 'Jejak Prestasi',
-  galeri: 'Dokumentasi Galeri'
+  galeri: 'Dokumentasi Galeri',
+  santri: 'Keluarga Angkatan'
 };
 document.title = `${A.nama} · ${PAGE_TITLES[PAGE] || 'Angkatan Ke-8'}`;
 
@@ -29,6 +38,7 @@ document.title = `${A.nama} · ${PAGE_TITLES[PAGE] || 'Angkatan Ke-8'}`;
 const MENU = [
   ['index.html', 'Home', 'home'],
   ['organisasi.html', 'Organisasi', 'organisasi'],
+  ['santri.html', 'Santri', 'santri'],
   ['prestasi.html', 'Prestasi', 'prestasi'],
   ['galeri.html', 'Galeri', 'galeri']
 ];
@@ -93,7 +103,9 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="lb-stage">
       <button id="lbP" class="lb-arrow prev" aria-label="Foto Sebelumnya">‹</button>
       <figure>
-        <img id="lbImg" alt="" src="">
+        <div class="lb-photo">
+          <img id="lbImg" alt="" src="">
+        </div>
         <figcaption>
           <div class="lb-title" id="lbTitle"></div>
           <div class="lb-meta" id="lbMeta"></div>
@@ -164,6 +176,73 @@ modal.onclick = e => {
   if (e.target === modal) closeModal();
 };
 
+/* Modal Santri (dipakai di Home & halaman Santri) */
+function openMemberModal(member, gender) {
+
+  const val = v => (v && String(v).trim()) ? esc(v) : '<em class="modal-empty">Belum diisi</em>';
+  const lokasi = member.alamat || member.asal;
+  const item = (icon, label, value, full) => `
+    <div class="modal-info-item${full ? ' full' : ''}">
+      <span class="mi-ico">${icon}</span>
+      <div class="mi-txt"><small>${label}</small><strong>${value}</strong></div>
+    </div>`;
+
+  const modalHtml = `
+    <div class="modal-header-hero">
+      <img src="${member.foto}" alt="">
+      <div class="modal-header-shade"></div>
+      <div class="modal-avatar-box">
+        <img src="${member.foto}" alt="Foto ${esc(member.nama)}" style="--zoom:${member.zoom || 1};--ty:${member.zoomY || 0}px">
+      </div>
+    </div>
+    <div class="modal-content">
+      <h3>${esc(member.nama)}</h3>
+      <div class="modal-badge-row">
+        <span class="modal-pill">Kelas ${esc(member.kelas)}</span>
+        <span class="modal-pill">${gender === 'putra' ? 'Santri Ikhwan' : 'Santriwati Akhwat'}</span>
+        <span class="modal-pill">Angkatan ${A.angkatanKe}</span>
+      </div>
+      <div class="modal-info-grid">
+        ${item(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`, 'Alamat / Asal Daerah', val(lokasi), true)}
+        ${item(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 6a5.5 5.5 0 0 0-10 2.5C2 14 12 21 12 21s4-2.7 7-7Z"/></svg>`, 'Hobi', val(member.hobi))}
+        ${item(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>`, 'Lanjut Sekolah ke', val(member.lanjut))}
+        ${item(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>`, 'Cita-Cita', val(member.citaCita), true)}
+      </div>
+      <div class="modal-quote-wrap">
+        <div class="modal-quote-label">Motivasi / Kata-Kata</div>
+        <blockquote class="modal-quote">${esc(member.quote || 'Semoga Allah senantiasa meridhoi setiap langkah persaudaraan kita.')}</blockquote>
+      </div>
+    </div>
+  `;
+
+  openModal(modalHtml);
+
+  const avatarBox = $('.modal-avatar-box');
+  const openMemberPhoto = () => {
+    setupLightbox([{
+      src: member.foto,
+      caption: member.nama,
+      kategori: gender === 'putra' ? 'Santri Ikhwan' : 'Santriwati Akhwat',
+      lokasi: `Kelas ${member.kelas}`,
+      face: true,
+      pos: member.fokus ? `${+member.fokus.x || 50}% ${+member.fokus.y || 25}%` : ''
+    }]);
+    showLightbox(0);
+  };
+
+  avatarBox.classList.add('is-clickable');
+  avatarBox.setAttribute('role', 'button');
+  avatarBox.setAttribute('tabindex', '0');
+  avatarBox.setAttribute('aria-label', `Lihat foto ${member.nama}`);
+  avatarBox.onclick = openMemberPhoto;
+  avatarBox.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openMemberPhoto();
+    }
+  };
+}
+
 /* ==========================================================================
    Lightbox Global Logic (Interactive with Thumbnails Strip)
    ========================================================================== */
@@ -172,7 +251,12 @@ let _lbIndex = 0;
 
 function setupLightbox(items) {
   _lbList = items;
+  const single = items.length <= 1;
   const thumbsContainer = $('#lbThumbs');
+  thumbsContainer.style.display = single ? 'none' : '';
+  $('#lbP').style.display = single ? 'none' : '';
+  $('#lbN').style.display = single ? 'none' : '';
+  $('#lbCounter').style.display = single ? 'none' : '';
   thumbsContainer.innerHTML = items.map((item, idx) => `
     <button class="lb-thumb ${idx === _lbIndex ? 'on' : ''}" data-idx="${idx}" aria-label="Lihat foto ${idx + 1}">
       <img src="${item.src}" alt="${esc(item.caption)}" loading="lazy">
@@ -190,10 +274,24 @@ function showLightbox(idx) {
   _lbIndex = (idx + _lbList.length) % _lbList.length;
   const item = _lbList[_lbIndex];
 
-  $('#lbImg').src = item.src;
-  $('#lbImg').alt = item.caption || 'Foto Angkatan';
+  const lbImg = $('#lbImg');
+  const face = !!item.face;
+  const photo = lbImg.closest('.lb-photo');
+  photo.classList.toggle('is-face', face);
+
+  const setOrientation = () => {
+    const portrait = lbImg.naturalHeight > lbImg.naturalWidth;
+    photo.classList.toggle('is-portrait', portrait);
+    photo.classList.toggle('is-landscape', !portrait);
+    $('#lb').classList.toggle('is-member-portrait', face); // semua foto santri (portrait & landscape) memakai bingkai yang sama di HP
+  };
+  lbImg.style.objectPosition = item.pos || '';
+  lbImg.onload = setOrientation;
+  lbImg.src = item.src;
+  if (lbImg.complete) setOrientation();
+  lbImg.alt = item.caption || 'Foto Angkatan';
   $('#lbTitle').textContent = item.caption;
-  $('#lbMeta').textContent = `${item.kategori || ''} · ${item.lokasi || ''} ${item.tanggal ? '· ' + item.tanggal : ''}`;
+  $('#lbMeta').textContent = [item.kategori, item.lokasi, item.tanggal].filter(Boolean).join(' · ');
   $('#lbCounter').textContent = `Foto ${_lbIndex + 1} dari ${_lbList.length}`;
 
   // Update active thumbnail
@@ -210,7 +308,7 @@ function showLightbox(idx) {
 function closeLightbox() {
   $('#lb').classList.remove('on');
   $('#lb').setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  document.body.style.overflow = modal.classList.contains('on') ? 'hidden' : '';
 }
 
 $('#lbX').onclick = closeLightbox;
@@ -226,6 +324,7 @@ window.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') showLightbox(_lbIndex + 1);
     if (e.key === 'ArrowLeft') showLightbox(_lbIndex - 1);
+    return;
   }
   if (modal.classList.contains('on')) {
     if (e.key === 'Escape') closeModal();
