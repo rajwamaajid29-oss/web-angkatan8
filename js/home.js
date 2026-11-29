@@ -145,7 +145,7 @@ if (!REDUCE) {
 })();
 
 /* Parallax Hero Scroll */
-if (!REDUCE) {
+if (!REDUCE && window.matchMedia('(max-width: 768px)').matches) {
   const ht = $('.hero-txt');
   const dotsEl = $('#dots');
   let tk = 0;
@@ -243,7 +243,10 @@ $('#waliGrid').addEventListener('keydown', e => {
 });
 
 /* 5. Keluarga Angkatan (Interactive Member Filter & Modal) */
-const HOME_LIMIT = 15; // jumlah santri yang tampil di home, sisanya di halaman Santri
+const HOME_LIMIT_DESKTOP = 15; // jumlah santri tampil di home (desktop)
+const HOME_LIMIT_MOBILE = 14;  // jumlah santri tampil di home (mobile)
+const isMobile = () => matchMedia('(max-width: 768px)').matches;
+const homeLimit = () => isMobile() ? HOME_LIMIT_MOBILE : HOME_LIMIT_DESKTOP;
 let currentGender = 'putra';
 const getMembersData = () => currentGender === 'putra' ? SANTRI : SANTRIWATI;
 
@@ -252,6 +255,7 @@ function populateClassFilter() {
   $('#kelas').innerHTML = classes.map(c => `
     <option value="${c}">${c === 'Semua' ? 'Semua Kelas' : 'Kelas ' + c}</option>
   `).join('');
+  $('#kelas').style.display = currentGender === 'putri' ? 'none' : '';
 }
 
 function renderMembers() {
@@ -265,7 +269,7 @@ function renderMembers() {
     return matchName && matchClass;
   });
 
-  const shown = filtered.slice(0, HOME_LIMIT);
+  const shown = filtered.slice(0, homeLimit());
   $('#count').textContent = `Menampilkan ${shown.length} dari ${getMembersData().length} ${currentGender === 'putra' ? 'santri putra' : 'santriwati putri'}`;
   const all = $('#allMembers');
   all.href = `santri.html?g=${currentGender}`;
@@ -339,6 +343,17 @@ $('#kelas').onchange = renderMembers;
 
 populateClassFilter();
 renderMembers();
+
+/* Sesuaikan jumlah kartu saat layar berpindah mobile/desktop */
+const mqHome = matchMedia('(max-width: 768px)');
+let wasMobile = mqHome.matches;
+const onHomeBreakpoint = () => {
+  if (mqHome.matches !== wasMobile) {
+    wasMobile = mqHome.matches;
+    renderMembers();
+  }
+};
+mqHome.addEventListener ? mqHome.addEventListener('change', onHomeBreakpoint) : mqHome.addListener(onHomeBreakpoint);
 
 /* 6. Sekilas Galeri Preview */
 const previewList = GALERI.slice(0, 6);

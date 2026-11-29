@@ -50,8 +50,13 @@ const ANGKATAN = {
     }
   ],
   slides: [
-    { src: 'foto/header/header-1-alumni.jpg', alt: 'Alumnus SMPT Ar-Rasyid Angkatan 8', pos: '50% 55%' },
-    { src: 'foto/header/header-2-studytour.jpg', alt: 'Study Tour Angkatan VIII SMP Tahfidz Ar-Rasyid di Museum Geologi', pos: '50% 62%' }
+    // selang-seling: putra, putri, putra, putri, ...
+    { src: 'foto/header/header-3-ikhwan-bendera.jpg', alt: 'Santri putra Angkatan 8 bersama wali kelas dan bendera The 08 Absulute' },
+    { src: 'foto/header/header-5-akhwat-wisuda.jpg', alt: 'Santriwati Angkatan 8 saat wisuda memakai selempang Alumnus SMPT Ar-Rasyid' },
+    { src: 'foto/header/header-1-alumni.jpg', alt: 'Alumnus SMPT Ar-Rasyid Angkatan 8' },
+    { src: 'foto/header/header-4-akhwat-sertijab.jpg', alt: 'Santriwati Angkatan 8 pada acara serah terima jabatan (Sertijab) OSIS' },
+    { src: 'foto/header/header-2-studytour.jpg', alt: 'Study Tour Angkatan VIII SMP Tahfidz Ar-Rasyid di Museum Geologi' },
+    { src: 'foto/header/header-6-akhwat-opsa.jpg', alt: 'Santriwati Angkatan 8 pada acara OPSA' }
   ],
 
   fotoTentang: [img('tentang1', 900, 600), img('tentang2', 900, 600)]

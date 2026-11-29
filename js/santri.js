@@ -18,6 +18,7 @@ function populateClassFilter() {
   $('#kelas').innerHTML = classes.map(c => `
     <option value="${c}">${c === 'Semua' ? 'Semua Kelas' : 'Kelas ' + c}</option>
   `).join('');
+  $('#kelas').style.display = currentGender === 'putri' ? 'none' : '';
 }
 
 function renderMembers() {
