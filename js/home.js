@@ -7,7 +7,8 @@ const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 1. Hero Sinematik Asli */
 const ICON = {
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>',
-  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.9 3.9 4.2v3a7.3 7.3 0 0 1-3.8-1.2v6.2a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3h2.9z"/></svg>'
+  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.9 3.9 4.2v3a7.3 7.3 0 0 1-3.8-1.2v6.2a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3h2.9z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>'
 };
 
 $('#hMeta').textContent = `Alumni ${A.pesantren}`;
@@ -174,19 +175,28 @@ $('#cerita').innerHTML = A.cerita.map(c => `<p>${esc(c)}</p>`).join('');
 let activeTimelineYear = 0;
 
 function renderTimelineNav() {
-  $('#timelineNav').innerHTML = A.perjalanan.map((item, idx) => `
-    <button class="timeline-tab ${idx === activeTimelineYear ? 'on' : ''}" data-idx="${idx}" role="tab" aria-selected="${idx === activeTimelineYear}">
+  const nav = $('#timelineNav');
+  const last = A.perjalanan.length - 1;
+  nav.style.setProperty('--tl-p', last ? activeTimelineYear / last : 0);
+  nav.innerHTML = A.perjalanan.map((item, idx) => `
+    <button class="timeline-tab ${idx === activeTimelineYear ? 'on' : ''} ${idx < activeTimelineYear ? 'done' : ''}" data-idx="${idx}" role="tab" aria-selected="${idx === activeTimelineYear}" tabindex="${idx === activeTimelineYear ? 0 : -1}">
       <div class="timeline-tab-yr">${item.tahun}</div>
       <div class="timeline-tab-title">${esc(item.judul)}</div>
     </button>
   `).join('');
 }
 
-function showTimelineItem(idx) {
-  activeTimelineYear = idx;
+const TL_ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+function showTimelineItem(idx, focusTab) {
+  const total = A.perjalanan.length;
+  activeTimelineYear = Math.max(0, Math.min(total - 1, idx));
   renderTimelineNav();
-  const p = A.perjalanan[idx];
-  $('#timelineDisplay').innerHTML = `
+  if (focusTab) $('#timelineNav .timeline-tab.on').focus();
+  const p = A.perjalanan[activeTimelineYear];
+  const box = $('#timelineDisplay');
+  box.classList.remove('swap');
+  box.innerHTML = `
     <div class="timeline-photos">
       ${p.fotos.map((f, i) => `<img src="${f}" alt="${esc(p.judul)} - foto ${i + 1}" loading="lazy">`).join('')}
     </div>
@@ -197,14 +207,34 @@ function showTimelineItem(idx) {
       <div class="timeline-detail-box">
         <strong>Fokus Tahun Ini:</strong> ${esc(p.detail)}
       </div>
+      <div class="timeline-ctrl">
+        <span class="timeline-count">0${activeTimelineYear + 1} <small>/ 0${total}</small></span>
+        <button class="tl-btn" data-dir="-1" aria-label="Tahun sebelumnya" ${activeTimelineYear === 0 ? 'disabled' : ''}>${TL_ARROW('m15 18-6-6 6-6')}</button>
+        <button class="tl-btn" data-dir="1" aria-label="Tahun berikutnya" ${activeTimelineYear === total - 1 ? 'disabled' : ''}>${TL_ARROW('m9 18 6-6-6-6')}</button>
+      </div>
     </div>
   `;
+  void box.offsetWidth;
+  if (!REDUCE) box.classList.add('swap');
 }
 
 $('#timelineNav').onclick = e => {
   const tab = e.target.closest('.timeline-tab');
   if (tab) showTimelineItem(+tab.dataset.idx);
 };
+
+$('#timelineNav').onkeydown = e => {
+  const next = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!next) return;
+  e.preventDefault();
+  showTimelineItem(activeTimelineYear + next, true);
+};
+
+$('#timelineDisplay').onclick = e => {
+  const b = e.target.closest('.tl-btn');
+  if (b && !b.disabled) showTimelineItem(activeTimelineYear + +b.dataset.dir);
+};
+
 showTimelineItem(0);
 
 /* 4. Wali Kelas */

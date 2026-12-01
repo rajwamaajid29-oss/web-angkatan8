@@ -20,7 +20,9 @@ di-hosting di GitHub Pages / Netlify / hosting statis lainnya.
 web-angkatan8/
 ├── index.html · santri.html · organisasi.html · prestasi.html · galeri.html
 ├── css/
-│   └── style.css            # seluruh styling (termasuk tampilan HP)
+│   ├── style.css            # styling dasar (termasuk tampilan HP)
+│   ├── redesign.css         # lapisan gaya editorial
+│   └── layout.css           # lapisan TATA LETAK terbaru (dimuat paling akhir)
 ├── js/
 │   ├── common.js            # navbar, footer, modal profil santri, lightbox
 │   ├── home.js              # logika beranda

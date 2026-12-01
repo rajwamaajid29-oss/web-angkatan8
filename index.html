@@ -6,12 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090c12">
   <title>GENERATION X8</title>
+  <link rel="icon" type="image/png" href="foto/logo/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Audiowide&family=Outfit:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700;1,800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/redesign.css?v=3">
+  <link rel="stylesheet" href="css/layout.css?v=27">
 </head>
 
 <body data-page="home">
@@ -32,16 +35,13 @@
       <div class="dots" id="dots"></div>
     </section>
 
-    <!-- Highlight Strip (Pengganti Bagian Kuning Lama - Sesuai Permintaan) -->
-    <div class="highlight-strip" aria-label="Identitas Angkatan">
-      <div class="wrap highlight-flex">
-        <span>Angkatan Ke-8</span>
-        <span class="dot">·</span>
-        <span><span>Pesantren Tahfidz <span class="nb">Ar-Rasyid</span></span></span>
-        <span class="dot">·</span>
-        <span>Masa Bakti 2022 – 2025</span>
-        <span class="dot">·</span>
-        <span>Beda sisi, satu angkatan.</span>
+    <!-- Ticker identitas angkatan (berjalan pelan, 2 grup identik supaya loop mulus) -->
+    <div class="highlight-strip marquee" aria-label="Identitas Angkatan">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Angkatan Ke-8</span><i aria-hidden="true">✦</i><span>Pesantren Tahfidz Ar-Rasyid</span><i aria-hidden="true">✦</i><span>Masa Bakti 2022 – 2025</span><i aria-hidden="true">✦</i><span>Beda sisi, satu angkatan.</span><i aria-hidden="true">✦</i></div>
+        <div class="marquee-group" aria-hidden="true"><span>Angkatan Ke-8</span><i aria-hidden="true">✦</i><span>Pesantren Tahfidz Ar-Rasyid</span><i aria-hidden="true">✦</i><span>Masa Bakti 2022 – 2025</span><i aria-hidden="true">✦</i><span>Beda sisi, satu angkatan.</span><i aria-hidden="true">✦</i></div>
+        <div class="marquee-group" aria-hidden="true"><span>Angkatan Ke-8</span><i aria-hidden="true">✦</i><span>Pesantren Tahfidz Ar-Rasyid</span><i aria-hidden="true">✦</i><span>Masa Bakti 2022 – 2025</span><i aria-hidden="true">✦</i><span>Beda sisi, satu angkatan.</span><i aria-hidden="true">✦</i></div>
+        <div class="marquee-group" aria-hidden="true"><span>Angkatan Ke-8</span><i aria-hidden="true">✦</i><span>Pesantren Tahfidz Ar-Rasyid</span><i aria-hidden="true">✦</i><span>Masa Bakti 2022 – 2025</span><i aria-hidden="true">✦</i><span>Beda sisi, satu angkatan.</span><i aria-hidden="true">✦</i></div>
       </div>
     </div>
 
@@ -49,8 +49,8 @@
     <section id="tentang" class="sec light">
       <div class="wrap about">
         <div class="about-img rv">
-          <img id="ft1" class="about-photo p1" alt="Foto bersama angkatan" loading="lazy">
-          <img id="ft2" class="about-photo p2" alt="Aktivitas halaqah" loading="lazy">
+          <img id="ft1" class="about-photo p1" alt="Foto bersama santri putra Angkatan 8 dengan bendera The 08 Absulute" loading="lazy">
+          <img id="ft2" class="about-photo p2" alt="Foto bersama santriwati putri Angkatan 8 memakai selempang Alumnus SMPT Ar-Rasyid" loading="lazy">
           <div class="about-badge" aria-hidden="true">
             <svg viewBox="0 0 120 120" class="badge-ring">
               <defs><path id="badgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
@@ -141,8 +141,8 @@
   <script src="js/data/santriwati.js?v=3"></script>
   <script src="js/data/prestasi.js"></script>
   <script src="js/data/galeri.js"></script>
-  <script src="js/common.js?v=6"></script>
-  <script src="js/home.js?v=5"></script>
+  <script src="js/common.js?v=10"></script>
+  <script src="js/home.js?v=9"></script>
 </body>
 
 </html>

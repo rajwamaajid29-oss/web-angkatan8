@@ -7,8 +7,10 @@ const ANGKATAN = {
   tahunMasuk: 2022,
   tahunLulus: 2025,
   sosmed: {
+    // GANTI link di bawah ini dengan akun asli angkatan
     instagram: 'https://instagram.com',
-    tiktok: 'https://tiktok.com'
+    tiktok: 'https://tiktok.com',
+    youtube: 'https://youtube.com'
   },
   arti: 'Lazuardi berarti biru langit yang melambangkan keluasan ilmu, kemurnian niat, dan keteguhan iman. Santri putra dan santriwati putri belajar di sisi kampus yang berbeda, namun selalu dinaungi langit doa yang sama.',
   cerita: [
@@ -22,7 +24,7 @@ const ANGKATAN = {
       teks: 'Menapaki gerbang Ar-Rasyid pertama kali, saling mengenal dari berbagai penjuru daerah dan menyatukan niat dalam naungan Al-Qur\'an.',
       detail: 'Masa ta\'aruf, adaptasi disiplin pondok, tahsin dasar, dan penentuan target hafalan bersama wali kelas.',
       highlight: 'Ta\'aruf Akbar & Halaqah Perdana',
-      fotos: [img('journey2021a', 900, 600), img('journey2021b', 900, 600)]
+      fotos: ['foto/perjalanan/2022-ikhwan.jpg', 'foto/perjalanan/2022-akhwat.jpg']
     },
     {
       tahun: 2023,
@@ -38,7 +40,7 @@ const ANGKATAN = {
       teks: 'Santri kelas akhir memegang tongkat estafet kepemimpinan OSIS Ikhwan & Akhwat, menggerakkan seluruh agenda besar pondok.',
       detail: 'Menyelenggarakan Panggung Kreasi Seni, musabaqah hifdzil Qur\'an tahunan, dan bakti sosial masyarakat.',
       highlight: 'Milad Akbar & Gebyar Bahasa Santri',
-      fotos: [img('journey2023a', 900, 600), img('journey2023b', 900, 600)]
+      fotos: ['foto/perjalanan/2024-ikhwan.jpg', 'foto/perjalanan/2024-akhwat.jpg']
     },
     {
       tahun: 2025,
@@ -46,7 +48,7 @@ const ANGKATAN = {
       teks: 'Puncak perjuangan: khataman tasmi\' 30 juz, wisuda kelulusan, dan bersiap melangkah melanjutkan studi ke perguruan tinggi.',
       detail: 'Khataman Al-Qur\'an, pembagian ijazah sanad, perpisahan penuh haru, dan pembentukan ikatan alumni Generation X8.',
       highlight: 'Haflah Takharruj & Khataman 30 Juz',
-      fotos: [img('journey2024a', 900, 600), img('journey2024b', 900, 600)]
+      fotos: ['foto/perjalanan/2025-ikhwan.jpg', 'foto/perjalanan/2025-akhwat.jpg']
     }
   ],
   slides: [
@@ -59,5 +61,5 @@ const ANGKATAN = {
     { src: 'foto/header/header-6-akhwat-opsa.jpg', alt: 'Santriwati Angkatan 8 pada acara OPSA' }
   ],
 
-  fotoTentang: [img('tentang1', 900, 600), img('tentang2', 900, 600)]
+  fotoTentang: ['foto/Tentang Kami/tentang-ikhwan.jpg', 'foto/Tentang Kami/tentang-akhwat.jpg']
 };

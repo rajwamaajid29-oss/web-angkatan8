@@ -1,0 +1,593 @@
+/* ==========================================================================
+   GENERATION X8 · LAYOUT LAYER
+   Hanya berisi: ticker identitas (teks berjalan) dan footer 3 kolom.
+   Dimuat setelah style.css dan redesign.css. Warna memakai token lama.
+   ========================================================================== */
+
+/* ==========================================================================
+   TICKER · pengganti strip identitas (berjalan pelan, berhenti saat disorot)
+   ========================================================================== */
+.marquee {
+  overflow: hidden;
+  padding: 0;
+  background: #090c12;
+  border-top: 1px solid rgba(217, 181, 74, 0.35);
+  border-bottom: 1px solid rgba(217, 181, 74, 0.2);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+/* font sama seperti strip lama: Hanken Grotesk, 500, abu kebiruan */
+.marquee-group span {
+  padding: 15px 0;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  color: #c2cad8;
+}
+.marquee-group i {
+  flex: none;
+  margin: 0 clamp(20px, 3vw, 36px);
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ==========================================================================
+   FOOTER · glow emas, kutipan, tautan, sosmed, tombol ke atas
+   ========================================================================== */
+footer {
+  position: relative;
+  padding: 112px 0 0;
+  text-align: left;
+  overflow: visible;
+  background:
+    radial-gradient(900px 420px at 12% 0%, rgba(217, 181, 74, 0.10), transparent 60%),
+    radial-gradient(700px 360px at 95% 100%, rgba(217, 181, 74, 0.07), transparent 60%),
+    #090c12;
+}
+/* garis emas bergradasi di tepi atas */
+footer::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+  opacity: 0.8;
+}
+/* pola titik halus */
+.foot-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(217, 181, 74, 0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+          mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+footer .wrap { position: relative; z-index: 1; padding-inline: clamp(20px, 4vw, 32px); }
+
+.foot-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 8px 16px;
+  border: 1px solid rgba(217, 181, 74, 0.35);
+  border-radius: 999px;
+  background: rgba(217, 181, 74, 0.06);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.foot-kicker i { font-style: normal; font-size: 0.7rem; }
+
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr) minmax(0, 0.8fr);
+  gap: clamp(36px, 6vw, 88px);
+  padding-bottom: clamp(48px, 6vw, 72px);
+}
+
+.foot-brand .footer-brand {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  margin-bottom: 22px;
+  background: linear-gradient(180deg, #f3dc8a 0%, var(--gold) 55%, #a98322 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.foot-brand .footer-tag {
+  max-width: 40ch;
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+.foot-brand .footer-close {
+  position: relative;
+  max-width: 46ch;
+  margin: 0;
+  padding: 16px 20px 16px 22px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, rgba(217, 181, 74, 0.09), rgba(217, 181, 74, 0));
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.foot-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 22px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.foot-col h4::after {
+  content: "";
+  flex: 1;
+  max-width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(217, 181, 74, 0.6), transparent);
+}
+.foot-col { font-size: 0.98rem; }
+.foot-col > a {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: fit-content;
+  padding: 7px 0;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color var(--duration-quick), gap 0.25s var(--ease-out);
+}
+.foot-col > a::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.25s var(--ease-out), margin 0.25s var(--ease-out);
+}
+.foot-col > a:hover { color: var(--gold); }
+.foot-col > a:hover::before { width: 16px; margin-right: 10px; }
+
+.foot-note {
+  margin: 0 0 18px;
+  max-width: 28ch;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+}
+/* sosmed: pil dengan ikon + nama */
+.foot-col .footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+.foot-col .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #ffffff;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.25s var(--ease-out);
+}
+.foot-col .footer-social a .ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(217, 181, 74, 0.14);
+  color: var(--gold);
+  transition: background-color 0.2s, color 0.2s;
+}
+.foot-col .footer-social a:hover {
+  border-color: var(--gold);
+  background-color: rgba(217, 181, 74, 0.08);
+  transform: translateX(4px);
+}
+.foot-col .footer-social a:hover .ico { background: var(--gold); color: #090c12; }
+
+footer .footer-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 24px 0 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+}
+.foot-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid rgba(217, 181, 74, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.25s var(--ease-out);
+}
+.foot-top-btn:hover { background: var(--gold); color: #090c12; transform: translateY(-3px); }
+
+@media (max-width: 800px) {
+  footer { padding-top: 96px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  /* HP: Jelajahi di kiri, Ikuti kami di kanan */
+  .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 16px; }
+  .foot-col h4 { letter-spacing: 0.16em; gap: 8px; }
+  .foot-col h4::after { max-width: 24px; }
+  .foot-note { font-size: 0.82rem; max-width: none; }
+  .foot-col .footer-social a { gap: 8px; padding: 6px 12px 6px 6px; font-size: 0.86rem; }
+  .foot-col .footer-social a .ico { width: 30px; height: 30px; }
+  footer .footer-copy { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   PERJALANAN · tombol geser (panah + counter) hanya di HP/tablet.
+   Di desktop tab tahun di kiri sudah cukup untuk berpindah.
+   ========================================================================== */
+@media (min-width: 901px) {
+  .timeline-ctrl { display: none; }
+}
+
+/* ==========================================================================
+   PERJALANAN · versi ringkas di desktop (foto, judul, dan jarak diperkecil)
+   ========================================================================== */
+@media (min-width: 901px) {
+  #perjalanan.sec { padding-block: 72px; }
+  #perjalanan h2 { font-size: clamp(2rem, 3.2vw, 2.6rem); margin-bottom: 32px; }
+
+  #perjalanan .timeline-interactive { grid-template-columns: 250px 1fr; gap: 40px; }
+  #perjalanan .timeline-tab { padding-block: 14px; }
+  #perjalanan .timeline-tab-yr { font-size: 1.7rem; margin-bottom: 2px; }
+  #perjalanan .timeline-tab-title { font-size: 0.85rem; }
+
+  #perjalanan .timeline-panel { gap: 20px; }
+  #perjalanan .timeline-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+  #perjalanan .timeline-photos img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-top: 0;
+  }
+  #perjalanan .timeline-panel-info { max-width: 620px; }
+  #perjalanan .timeline-panel-info h3 { font-size: 1.5rem; margin: 12px 0 8px; }
+  #perjalanan .timeline-panel-info p { font-size: 0.95rem; line-height: 1.6; }
+  #perjalanan .timeline-detail-box { padding: 12px 16px; font-size: 0.9rem; margin-top: 14px; }
+}
+
+/* ==========================================================================
+   POLES AKHIR
+   ========================================================================== */
+
+/* Anchor (#anggota, #tentang, dst.) tidak tertutup navbar */
+main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
+
+/* Ticker: tepi kiri-kanan memudar ke warna gelap (bukan transparan, jadi tidak ada putih) */
+.marquee { position: relative; }
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(40px, 8%, 140px);
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee::before { left: 0;  background: linear-gradient(90deg, #090c12 0%, rgba(9, 12, 18, 0) 100%); }
+.marquee::after  { right: 0; background: linear-gradient(270deg, #090c12 0%, rgba(9, 12, 18, 0) 100%); }
+
+/* Perjalanan (desktop): kolase foto bertumpuk di kiri, teks di kanan.
+   Foto kedua menimpa sudut foto pertama supaya susunannya tidak kaku. */
+@media (min-width: 901px) {
+  #perjalanan .timeline-panel {
+    position: relative;
+    grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+    gap: clamp(40px, 4.5vw, 64px);
+    align-items: start;
+  }
+  #perjalanan .timeline-photos {
+    grid-template-columns: 1fr;
+    max-width: none;
+    gap: 0;
+    padding-bottom: 56px;
+  }
+  #perjalanan .timeline-photos img {
+    width: 82%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-top: 0;
+    border-radius: var(--radius-sm);
+  }
+  #perjalanan .timeline-photos img:nth-child(2) {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    aspect-ratio: 4 / 3;
+    margin: -52px 0 0 auto;
+    border: 5px solid #090c12;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
+  #perjalanan .timeline-panel-info { max-width: none; padding-top: 2px; }
+  #perjalanan .timeline-panel-info h3 { font-size: 1.7rem; }
+}
+
+/* Wali kelas: dua kartu sejajar dari atas, tidak naik-turun */
+.sec .wali-card { align-items: start; }
+
+/* Gerakan hover halus pada kartu */
+.member-card, .gallery-item, .prestasi-card, .org-card {
+  transition-timing-function: var(--ease-out);
+}
+
+/* ==========================================================================
+   ORGANISASI · node pengurus terlihat bisa diklik
+   ========================================================================== */
+.org-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 8px 16px;
+  border: 1px dashed rgba(138, 106, 20, 0.5);
+  border-radius: 999px;
+  background: rgba(217, 181, 74, 0.1);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+
+/* node hanya selebar isinya (sebelumnya pembina & ketua selebar baris penuh) */
+.ot-top { display: flex; justify-content: center; }
+.ot-top .ot-node { width: fit-content; }
+
+.ot-node { position: relative; }
+.ot-node img { transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal); }
+.ot-node:hover img,
+.ot-node:focus-visible img {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--gold), 0 10px 24px rgba(138, 106, 20, 0.35);
+}
+.ot-node:hover .ot-text strong { color: var(--gold-deep); }
+.ot-node:active img { transform: scale(0.97); }
+
+/* lencana "+" kecil di pojok foto sebagai tanda ada detail */
+.ot-node::after {
+  content: "+";
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #141416;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  top: 0;
+  left: calc(50% + 24px);
+  transition: transform 0.25s var(--ease-out);
+  pointer-events: none;
+}
+.ot-node.lg::after { left: calc(50% + 34px); }
+.ot-node.xl::after { left: calc(50% + 46px); top: 4px; }
+.ot-node:hover::after { transform: rotate(90deg) scale(1.1); }
+/* di kartu bidang (mobile & desktop foto kecil) badge disembunyikan, foto sudah ada ring */
+.ot-people .ot-node::after { display: none; }
+
+/* ==========================================================================
+   ORGANISASI · kartu pilihan OSIS (tautan, aman untuk layar sentuh)
+   ========================================================================== */
+.org-card { cursor: pointer; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.org-card:active { transform: scale(0.985); }
+/* Layar sentuh: tanpa efek hover, supaya tap pertama langsung membuka (bukan cuma "hover") */
+@media (hover: none) {
+  .org-card:hover { transform: none; box-shadow: var(--shadow); }
+  .org-card:hover img { transform: none; }
+  .org-card:hover::after { transform: scaleX(0); }
+  .org-card::after { transform: scaleX(1); }
+}
+
+/* ==========================================================================
+   WALI KELAS di HP · foto di kiri, teks di kanan, kutipan di bawah
+   ========================================================================== */
+@media (max-width: 768px) {
+  .sec .wali-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "foto nama"
+      "foto peran"
+      "foto info"
+      "pesan pesan";
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 18px;
+    align-items: start;
+  }
+  .wali-photo { grid-area: foto; margin: 6px; aspect-ratio: 3 / 4; outline-offset: 5px; }
+  .wali-body { display: contents; }
+  .wali-body h3 { grid-area: nama; margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; }
+  .wali-role { grid-area: peran; justify-self: start; margin-bottom: 10px; font-size: 0.68rem; }
+  .wali-desc { grid-area: info; margin: 0; font-size: 0.86rem; line-height: 1.55; }
+  .wali-pesan { grid-area: pesan; margin-top: 20px; }
+}
+
+/* Foto "Tentang": wajah ada di tengah-atas, jangan terpotong */
+.about-photo { object-position: 50% 35%; }
+
+/* Logo di navbar: latar transparan, menyatu dengan header */
+.brand { gap: 12px; }
+.brand-logo {
+  flex: none;
+  width: auto;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(217, 181, 74, 0.18));
+}
+@media (max-width: 600px) {
+  .brand { gap: 8px; }
+  .brand-logo { height: 36px; }
+}
+
+/* Perjalanan (desktop): dua foto SAMA BESAR, foto kedua menimpa sebagian foto pertama.
+   Angka tahun besar di bawah dihapus. */
+@media (min-width: 901px) {
+  #perjalanan .timeline-photos { padding-bottom: 24px; }
+  #perjalanan .timeline-photos img,
+  #perjalanan .timeline-photos img:nth-child(1),
+  #perjalanan .timeline-photos img:nth-child(2) {
+    width: 80%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  #perjalanan .timeline-photos img:nth-child(1) { margin: 0; }
+  #perjalanan .timeline-photos img:nth-child(2) {
+    position: relative;
+    z-index: 2;
+    margin: -16% 0 0 auto;
+    border: 5px solid #090c12;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
+  #perjalanan .timeline-panel::after,
+  #perjalanan .timeline-panel.swap::after { content: none; display: none; }
+}
+
+/* ==========================================================================
+   PERJALANAN (desktop) · dirapikan: kolase simetris, teks sejajar tengah,
+   jarak dan lebar teks konsisten. Mobile tidak terpengaruh.
+   ========================================================================== */
+@media (min-width: 901px) {
+  #perjalanan .timeline-panel {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: clamp(44px, 5vw, 72px);
+    align-items: center;
+    min-height: 430px;
+  }
+
+  /* kolase: dua foto identik, bergeser diagonal dengan timpaan kecil */
+  #perjalanan .timeline-photos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 0;
+  }
+  #perjalanan .timeline-photos img,
+  #perjalanan .timeline-photos img:nth-child(1),
+  #perjalanan .timeline-photos img:nth-child(2) {
+    width: 80%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 4px solid #090c12;
+    border-radius: var(--radius-md);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+  }
+  #perjalanan .timeline-photos img:nth-child(1) {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+  }
+  #perjalanan .timeline-photos img:nth-child(2) {
+    position: relative;
+    z-index: 2;
+    margin: -36px 0 0 auto;
+  }
+
+  /* teks: lebar baca nyaman, jarak antarbagian rapi */
+  #perjalanan .timeline-panel-info {
+    max-width: 560px;
+    padding-top: 0;
+  }
+  #perjalanan .timeline-badge { margin-bottom: 14px; }
+  #perjalanan .timeline-panel-info h3 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin: 0 0 12px;
+  }
+  #perjalanan .timeline-panel-info p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin: 0 0 20px;
+  }
+  #perjalanan .timeline-detail-box {
+    margin-top: 0;
+    padding: 14px 18px;
+  }
+}
+
+/* Galeri: keterangan foto (kategori + judul) HANYA muncul saat hover mouse.
+   Di layar sentuh tidak pernah tampil, baik saat disentuh maupun ditekan. */
+.gallery-item { -webkit-tap-highlight-color: transparent; }
+.gallery-overlay {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover .gallery-overlay,
+  .gallery-item:focus-visible .gallery-overlay {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .gallery-item .gallery-overlay,
+  .gallery-item:hover .gallery-overlay,
+  .gallery-item:focus .gallery-overlay,
+  .gallery-item:active .gallery-overlay {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

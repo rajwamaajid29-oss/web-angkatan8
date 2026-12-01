@@ -29,7 +29,7 @@ function renderPicker() {
     const o = OSIS[key];
     const total = o.inti.length + o.bidang.reduce((n, b) => n + b.anggota.length, 0);
     return `
-      <button class="org-card rv" type="button" data-key="${key}" aria-label="Buka struktur ${esc(o.label)}">
+      <a class="org-card rv" href="#${key}" data-key="${key}" aria-label="Buka struktur ${esc(o.label)}">
         <img src="${o.foto}" alt="" loading="lazy">
         <div class="org-card-shade"></div>
         <div class="org-card-body">
@@ -40,7 +40,7 @@ function renderPicker() {
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </div>
-      </button>`;
+      </a>`;
   }).join(''));
 }
 
@@ -96,6 +96,15 @@ function route() {
 
 /* Modal Detail Amanah OSIS */
 function showOrgDetail(data) {
+  const wing = activeWing === 'ikhwan' ? 'OSIS Ikhwan' : 'OSIS Akhwat';
+  const tugas = data.tugas || 'Mengawal tata tertib dan jalannya program kegiatan santri di pesantren.';
+  const ico = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+  const item = (icon, label, value, full) => `
+    <div class="modal-info-item${full ? ' full' : ''}">
+      <span class="mi-ico">${icon}</span>
+      <div class="mi-txt"><small>${label}</small><strong>${value}</strong></div>
+    </div>`;
+
   const modalHtml = `
     <div class="modal-header-hero">
       <img src="${data.foto}" alt="">
@@ -108,21 +117,43 @@ function showOrgDetail(data) {
       <h3>${esc(data.nama)}</h3>
       <div class="modal-badge-row">
         <span class="modal-pill">${STAR_SVG} ${esc(data.jabatan)}</span>
-        <span class="modal-pill">${activeWing === 'ikhwan' ? 'OSIS Ikhwan' : 'OSIS Akhwat'}</span>
+        <span class="modal-pill">${wing}</span>
         <span class="modal-pill">Periode 2024–2025</span>
       </div>
-      <div class="modal-info-grid" style="grid-template-columns: 1fr;">
-        <div class="modal-info-item">
-          <small>Amanah &amp; Tanggung Jawab Utama</small>
-          <span>${esc(data.tugas || 'Mengawal tata tertib dan jalannya program kegiatan santri di pesantren.')}</span>
-        </div>
+      <div class="modal-info-grid">
+        ${item(ico('<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'), 'Jabatan', esc(data.jabatan))}
+        ${item(ico('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'), 'Organisasi', wing)}
+        ${item(ico('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'), 'Amanah &amp; Tanggung Jawab Utama', esc(tugas), true)}
       </div>
-      <div class="modal-quote">
-        "Kepemimpinan di pondok bukan tentang kehormatan, melainkan tentang pengorbanan dan keteladanan akhlak."
+      <div class="modal-quote-wrap">
+        <div class="modal-quote-label">Pesan Kepemimpinan</div>
+        <blockquote class="modal-quote">Kepemimpinan di pondok bukan tentang kehormatan, melainkan tentang pengorbanan dan keteladanan akhlak.</blockquote>
       </div>
     </div>
   `;
   openModal(modalHtml);
+
+  /* Foto bisa diklik untuk diperbesar, sama seperti modal santri */
+  const avatarBox = $('.modal-avatar-box');
+  const openPhoto = () => {
+    setupLightbox([{
+      src: data.foto,
+      caption: data.nama,
+      kategori: wing,
+      lokasi: data.jabatan,
+      face: true,
+      pos: ''
+    }]);
+    showLightbox(0);
+  };
+  avatarBox.classList.add('is-clickable');
+  avatarBox.setAttribute('role', 'button');
+  avatarBox.setAttribute('tabindex', '0');
+  avatarBox.setAttribute('aria-label', `Lihat foto ${data.nama}`);
+  avatarBox.onclick = openPhoto;
+  avatarBox.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhoto(); }
+  };
 }
 
 // Click / Keydown on tree nodes
@@ -155,7 +186,10 @@ $('#orgTree').onkeydown = e => {
 
 $('#orgCards').onclick = e => {
   const card = e.target.closest('.org-card');
-  if (card) location.hash = card.dataset.key;
+  if (card) {
+    e.preventDefault();
+    if (location.hash === '#' + card.dataset.key) route(); else location.hash = card.dataset.key;
+  }
 };
 $('#orgBack').onclick = () => { location.hash = ''; history.replaceState(null, '', location.pathname); route(); };
 

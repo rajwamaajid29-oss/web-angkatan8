@@ -48,6 +48,7 @@ document.body.insertAdjacentHTML('afterbegin', `
   <header id="nav">
     <div class="wrap bar">
       <a href="index.html" class="brand" aria-label="Beranda ${esc(A.nama)}">
+        <img class="brand-logo" src="foto/logo/logo.png" alt="" width="41" height="46">
         <span>${esc(A.singkat)}</span>
       </a>
       <nav id="menu" aria-label="Menu Utama">
@@ -60,27 +61,52 @@ document.body.insertAdjacentHTML('afterbegin', `
   </header>
 `);
 
+/* Daftar sosial media (link diatur di js/data/angkatan.js → sosmed) */
+const SOSMED = [
+  ['instagram', 'Instagram', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>'],
+  ['tiktok', 'TikTok', '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 3c.3 2.2 1.7 3.9 3.9 4.2v3a7.3 7.3 0 0 1-3.8-1.2v6.2a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3h2.9z"/></svg>'],
+  ['youtube', 'YouTube', '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>']
+];
+
 /* Footer */
 document.body.insertAdjacentHTML('beforeend', `
   <footer>
-    <div class="wrap footer-inner">
-      <div class="footer-brand">${esc(A.nama)}</div>
-      <p class="footer-tag">${esc(A.tagline)}</p>
-      <p class="footer-close">Kita boleh berpisah jalan menapaki takdir masing-masing, namun kenangan dan hafalan di Ar-Rasyid akan senantiasa menyatukan doa kita.</p>
-      <div class="footer-social">
-        <a href="${A.sosmed.instagram}" target="_blank" rel="noopener" class="btn-icon" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="${A.sosmed.tiktok}" target="_blank" rel="noopener" class="btn-icon" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 3c.3 2.2 1.7 3.9 3.9 4.2v3a7.3 7.3 0 0 1-3.8-1.2v6.2a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3h2.9z"/></svg>
-        </a>
+    <div class="foot-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="foot-kicker"><i aria-hidden="true">✦</i> Angkatan Ke-8 · Masa Bakti 2022 – 2025</span>
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <div class="footer-brand">${esc(A.nama)}</div>
+          <p class="footer-tag">${esc(A.tagline)}</p>
+          <p class="footer-close">Kita boleh berpisah jalan menapaki takdir masing-masing, namun kenangan dan hafalan di Ar-Rasyid akan senantiasa menyatukan doa kita.</p>
+        </div>
+        <nav class="foot-col" aria-label="Jelajahi">
+          <h4>Jelajahi</h4>
+          ${MENU.map(m => `<a href="${m[0]}">${m[1]}</a>`).join('')}
+        </nav>
+        <div class="foot-col">
+          <h4>Ikuti kami</h4>
+          <p class="foot-note">Ikuti kabar dan kenangan angkatan kita.</p>
+          <div class="footer-social">
+            ${SOSMED.filter(x => A.sosmed[x[0]]).map(x => `
+            <a href="${A.sosmed[x[0]]}" target="_blank" rel="noopener" aria-label="${x[1]}">
+              <span class="ico">${x[2]}</span>
+              ${x[1]}
+            </a>`).join('')}
+          </div>
+        </div>
       </div>
       <div class="footer-copy">
-        © ${new Date().getFullYear()} ${esc(A.nama)} · Pesantren Tahfidz Ar-Rasyid. Seluruh hak cipta dilindungi.
+        <span>© ${new Date().getFullYear()} ${esc(A.nama)} · Pesantren Tahfidz Ar-Rasyid. Seluruh hak cipta dilindungi.</span>
+        <button type="button" class="foot-top-btn" id="footTop" aria-label="Kembali ke atas">
+          Kembali ke atas
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
       </div>
     </div>
   </footer>
 `);
+document.getElementById('footTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 /* Modal Global & Lightbox Container */
 document.body.insertAdjacentHTML('beforeend', `
