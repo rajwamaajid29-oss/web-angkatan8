@@ -3,13 +3,13 @@
 // Field: nama, kelas (9.1 / 9.2), alamat, hobi, lanjut (sekolah tujuan), citaCita, quote (motivasi), foto
 // Foto santri ikhwan disimpan di folder 'foto/santri-ikhwan/'. Contoh: 'foto/santri-ikhwan/nama.jpg'.
 const SANTRI = [
-  { nama: 'Ahmad Faiz Al-Faruq', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra0', 400, 500) },
-  { nama: 'M. Danial Rabbani', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra1', 400, 500) },
+  { nama: 'Muhammad Saldo Ramadhan', kelas: '9.1', alamat: 'Bogor', hobi: 'Main Gitar', lanjut: 'SMAIT Amalia', citaCita: 'Musisi', quote: '', foto: 'foto/santri-ikhwan/Muhammad Saldo Ramadhan.jpg' },
+  { nama: 'Thoriq Muplih Farikhin ', kelas: '9.2', alamat: 'Depok', hobi: 'Ngoding', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Thoriq Muplih Farikhin.jpg' },
   { nama: 'Rafiandra Pratama', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra2', 400, 500) },
   { nama: 'Bilal Habibi', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra3', 400, 500) },
   { nama: 'Fatih Azzam Munawwar', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra4', 400, 500) },
-  { nama: 'Rajwa Dhia Maajid', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: 'foto/santri-ikhwan/Rajwa Dhia Maajid.jpg' },
-  { nama: 'Muhammad Yardan Abid', kelas: '9.2', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: 'foto/santri-ikhwan/Muhammad Yardan Abid.jpg' },
+  { nama: 'Rajwa Dhia Maajid', kelas: '9.2', alamat: 'Depok', hobi: 'Futsal', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Rajwa Dhia Maajid.jpg' },
+  { nama: 'Muhammad Yardan Abid', kelas: '9.2', alamat: 'Depok', hobi: 'Badminton', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: 'foto/santri-ikhwan/Muhammad Yardan Abid.jpg' },
   { nama: 'Zaidan Rayhan', kelas: '9.2', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra6', 400, 500) },
   { nama: 'Irfan Maulana', kelas: '9.2', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra7', 400, 500) },
   { nama: 'Harits Hakim', kelas: '9.2', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra8', 400, 500) },
