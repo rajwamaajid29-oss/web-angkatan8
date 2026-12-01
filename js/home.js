@@ -198,7 +198,7 @@ function showTimelineItem(idx, focusTab) {
   box.classList.remove('swap');
   box.innerHTML = `
     <div class="timeline-photos">
-      ${p.fotos.map((f, i) => `<img src="${f}" alt="${esc(p.judul)} - foto ${i + 1}" loading="lazy">`).join('')}
+      ${p.fotos.map((f, i) => `<img src="${f}" alt="${esc(p.judul)} - foto ${i + 1}" loading="lazy" data-i="${i}" tabindex="0" role="button" aria-label="Perbesar foto ${i + 1}: ${esc(p.judul)}">`).join('')}
     </div>
     <div class="timeline-panel-info">
       <span class="timeline-badge">${esc(p.highlight)}</span>
@@ -230,9 +230,29 @@ $('#timelineNav').onkeydown = e => {
   showTimelineItem(activeTimelineYear + next, true);
 };
 
+const openTimelinePhoto = img => {
+  const p = A.perjalanan[activeTimelineYear];
+  setupLightbox(p.fotos.map(f => ({
+    src: f,
+    caption: `${p.tahun} · ${p.judul}`,
+    kategori: p.highlight
+  })));
+  showLightbox(+img.dataset.i);
+};
+
 $('#timelineDisplay').onclick = e => {
   const b = e.target.closest('.tl-btn');
-  if (b && !b.disabled) showTimelineItem(activeTimelineYear + +b.dataset.dir);
+  if (b && !b.disabled) return showTimelineItem(activeTimelineYear + +b.dataset.dir);
+  const img = e.target.closest('.timeline-photos img');
+  if (img) openTimelinePhoto(img);
+};
+
+$('#timelineDisplay').onkeydown = e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const img = e.target.closest('.timeline-photos img');
+  if (!img) return;
+  e.preventDefault();
+  openTimelinePhoto(img);
 };
 
 showTimelineItem(0);

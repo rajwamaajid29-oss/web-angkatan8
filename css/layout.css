@@ -594,3 +594,17 @@ main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
 
 /* Bintang bulat di tepi atas footer dihapus */
 footer::before { content: none; display: none; }
+
+/* Perjalanan: foto bisa diklik → buka lightbox */
+#perjalanan .timeline-photos img {
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.25s, box-shadow 0.25s;
+}
+@media (hover: hover) {
+  #perjalanan .timeline-photos img:hover { filter: brightness(1.08); }
+}
+#perjalanan .timeline-photos img:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

@@ -8,9 +8,9 @@ const ANGKATAN = {
   tahunLulus: 2025,
   sosmed: {
     // GANTI link di bawah ini dengan akun asli angkatan
-    instagram: 'https://www.instagram.com/abseist.08/',
-    tiktok: 'https://www.tiktok.com/@smp_ponpes_arrasyid',
-    youtube: 'https://www.youtube.com/@Pesantrentahfidzarrasyid20'
+    instagram: 'https://instagram.com',
+    tiktok: 'https://tiktok.com',
+    youtube: 'https://youtube.com'
   },
   arti: 'Lazuardi berarti biru langit yang melambangkan keluasan ilmu, kemurnian niat, dan keteguhan iman. Santri putra dan santriwati putri belajar di sisi kampus yang berbeda, namun selalu dinaungi langit doa yang sama.',
   cerita: [
