@@ -5,7 +5,7 @@
 const SANTRI = [
   { nama: 'Muhammad Saldo Ramadhan', kelas: '9.1', alamat: 'Bogor', hobi: 'Main Gitar', lanjut: 'SMAIT Amalia', citaCita: 'Musisi', quote: '', foto: 'foto/santri-ikhwan/Muhammad Saldo Ramadhan.jpg' },
   { nama: 'Thoriq Muplih Farikhin ', kelas: '9.2', alamat: 'Depok', hobi: 'Ngoding', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Thoriq Muplih Farikhin.jpg' },
-  { nama: 'Faqih Haidar Hilmi', kelas: '9.1', alamat: 'Bogor', hobi: 'Futsal', lanjut: 'SMKN2 Kota Bekasi', citaCita: 'CEO', quote: 'Pengusaha', foto: 'foto/santri-ikhwan/Faqih Haidar Hilmi.jpg' },
+  { nama: 'Faqih Haidar Hilmi', kelas: '9.1', alamat: 'Bogor', hobi: 'Futsal', lanjut: 'SMKN2 Kota Bekasi', citaCita: 'Perusahan', quote: 'Beristirahat sejenak bukan berarti menyerah; kamu hanya mengumpulkan tenaga.', foto: 'foto/santri-ikhwan/Faqih Haidar Hilmi.jpg' },
   { nama: 'Bilal Habibi', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra3', 400, 500) },
   { nama: 'Fatih Azzam Munawwar', kelas: '9.1', alamat: 'Depok', hobi: 'Bernyanyi', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: img('putra4', 400, 500) },
   { nama: 'Rajwa Dhia Maajid', kelas: '9.2', alamat: 'Depok', hobi: 'Futsal', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Rajwa Dhia Maajid.jpg' },
