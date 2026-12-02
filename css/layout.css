@@ -369,62 +369,11 @@ main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
   transition-timing-function: var(--ease-out);
 }
 
-/* ==========================================================================
-   ORGANISASI · node pengurus terlihat bisa diklik
-   ========================================================================== */
-.org-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 8px 16px;
-  border: 1px dashed rgba(138, 106, 20, 0.5);
-  border-radius: 999px;
-  background: rgba(217, 181, 74, 0.1);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--gold-deep);
-}
-
 /* node hanya selebar isinya (sebelumnya pembina & ketua selebar baris penuh) */
 .ot-top { display: flex; justify-content: center; }
 .ot-top .ot-node { width: fit-content; }
 
 .ot-node { position: relative; }
-.ot-node img { transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal); }
-.ot-node:hover img,
-.ot-node:focus-visible img {
-  transform: scale(1.08);
-  box-shadow: 0 0 0 2px var(--gold), 0 10px 24px rgba(138, 106, 20, 0.35);
-}
-.ot-node:hover .ot-text strong { color: var(--gold-deep); }
-.ot-node:active img { transform: scale(0.97); }
-
-/* lencana "+" kecil di pojok foto sebagai tanda ada detail */
-.ot-node::after {
-  content: "+";
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #141416;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  top: 0;
-  left: calc(50% + 24px);
-  transition: transform 0.25s var(--ease-out);
-  pointer-events: none;
-}
-.ot-node.lg::after { left: calc(50% + 34px); }
-.ot-node.xl::after { left: calc(50% + 46px); top: 4px; }
-.ot-node:hover::after { transform: rotate(90deg) scale(1.1); }
-/* di kartu bidang (mobile & desktop foto kecil) badge disembunyikan, foto sudah ada ring */
-.ot-people .ot-node::after { display: none; }
 
 /* ==========================================================================
    ORGANISASI · kartu pilihan OSIS (tautan, aman untuk layar sentuh)
@@ -455,7 +404,7 @@ main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
     column-gap: 18px;
     align-items: start;
   }
-  .wali-photo { grid-area: foto; margin: 6px; aspect-ratio: 3 / 4; outline-offset: 5px; }
+  .wali-photo { grid-area: foto; margin: 6px; aspect-ratio: 3 / 4; }
   .wali-body { display: contents; }
   .wali-body h3 { grid-area: nama; margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; }
   .wali-role { grid-area: peran; justify-self: start; margin-bottom: 10px; font-size: 0.68rem; }
@@ -567,29 +516,42 @@ main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
   }
 }
 
-/* Galeri: keterangan foto (kategori + judul) HANYA muncul saat hover mouse.
-   Di layar sentuh tidak pernah tampil, baik saat disentuh maupun ditekan. */
+/* Galeri: tanpa tulisan. Efek tenang: foto zoom pelan, foto lain di sekitarnya
+   meredup sedikit supaya yang disentuh jadi fokus. */
 .gallery-item { -webkit-tap-highlight-color: transparent; }
-.gallery-overlay {
+.gallery-item .gallery-img-box img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.gallery-item .gallery-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: rgba(9, 12, 18, 0.18);
   opacity: 0;
-  transform: translateY(8px);
+  transform: none;
   pointer-events: none;
+  transition: opacity 0.5s ease;
 }
+.grid-gallery .gallery-item { transition: filter 0.5s ease, transform 0.3s ease; }
+
 @media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover .gallery-img-box img,
+  .gallery-item:focus-visible .gallery-img-box img { transform: scale(1.06); }
   .gallery-item:hover .gallery-overlay,
-  .gallery-item:focus-visible .gallery-overlay {
-    opacity: 1;
-    transform: none;
-  }
+  .gallery-item:focus-visible .gallery-overlay { opacity: 1; }
+  .grid-gallery:hover .gallery-item:not(:hover) { filter: brightness(0.78) saturate(0.75); }
 }
+/* layar sentuh: foto sedikit "tertekan" saat disentuh */
 @media (hover: none), (pointer: coarse) {
+  .gallery-item:active { transform: scale(0.975); }
+  .gallery-item:active .gallery-img-box img { transform: scale(1.04); }
+  .gallery-item:active .gallery-overlay { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item .gallery-img-box img,
   .gallery-item .gallery-overlay,
-  .gallery-item:hover .gallery-overlay,
-  .gallery-item:focus .gallery-overlay,
-  .gallery-item:active .gallery-overlay {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+  .grid-gallery .gallery-item { transition: none; }
 }
 
 /* Bintang bulat di tepi atas footer dihapus */
@@ -599,12 +561,159 @@ footer::before { content: none; display: none; }
 #perjalanan .timeline-photos img {
   cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
-  transition: filter 0.25s, box-shadow 0.25s;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s, box-shadow 0.35s;
+  will-change: transform;
 }
+/* Efek gerak: foto terangkat saat di-hover (desktop) */
 @media (hover: hover) {
-  #perjalanan .timeline-photos img:hover { filter: brightness(1.08); }
+  #perjalanan .timeline-photos img:hover {
+    filter: brightness(1.08);
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+  }
 }
+/* Efek sentuh: foto "tertekan" lalu memantul balik (HP & desktop) */
+#perjalanan .timeline-photos img:active {
+  transform: scale(0.96);
+  filter: brightness(0.95);
+  transition-duration: 0.12s;
+}
+#perjalanan .timeline-photos img:focus,
 #perjalanan .timeline-photos img:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  outline: none;
+}
+
+/* ==========================================================================
+   ORGANISASI · tampilan desktop dibuat lebih ringkas (HP tidak diubah)
+   ========================================================================== */
+@media (min-width: 721px) {
+  #orgDetail { padding-top: calc(var(--nav-h) + 24px); padding-bottom: 56px; }
+  #orgDetail .wrap { max-width: 1080px; }
+
+  .org-back { margin-bottom: 4px; }
+  .org-overview { margin-bottom: 28px; }
+  .org-overview h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin-bottom: 8px; }
+  .org-overview p { max-width: 56ch; font-size: 0.95rem; line-height: 1.6; }
+
+  .otree { --ot-gap: 24px; }
+  .ot-stem { margin-top: 8px; }
+  .ot-stem-pb { height: 26px; }
+
+  /* Ukuran foto & teks bagan atas */
+  .ot-node img { width: 56px; height: 56px; border-width: 2px; }
+  .ot-node.lg img { width: 72px; height: 72px; }
+  .ot-node.xl img { width: 92px; height: 92px; }
+  .ot-text { margin-top: 8px; }
+  .ot-text strong { font-size: 0.8125rem; }
+  .ot-text span { font-size: 0.75rem; }
+  .ot-node.lg .ot-text strong { font-size: 0.9rem; }
+  .ot-node.lg .ot-text span { font-size: 0.8rem; }
+  .ot-node.xl .ot-text strong { font-size: 1rem; }
+  .ot-node.xl .ot-text span { font-size: 0.8125rem; }
+
+  .ot-mid { max-width: 620px; }
+  .ot-branch { padding-left: 8px; padding-right: 8px; }
+
+  /* Bidang & divisi */
+  .ot-bidang-title { margin-bottom: 18px; }
+  .ot-bidang { gap: 14px; }
+  .ot-col { padding: 14px 16px 8px; }
+  .ot-chip { margin-bottom: 6px; padding: 4px 12px; font-size: 0.8125rem; }
+  .ot-people .ot-node { gap: 12px; padding: 8px 0; }
+  .ot-people .ot-node img { width: 44px; height: 44px; }
+  .ot-people .ot-text strong { font-size: 0.8125rem; }
+  .ot-people .ot-text span { font-size: 0.75rem; }
+}
+
+/* ==========================================================================
+   LIGHTBOX FOTO ORANG (santri, wali kelas, pengurus OSIS) · desktop
+   Semua foto memakai bingkai potret 4:5 yang sama (±550 x 690 px),
+   sudut membulat, nama & keterangan di bawahnya. HP memakai aturan sendiri.
+   ========================================================================== */
+@media (min-width: 601px) {
+  .lb-photo.is-face img {
+    width: min(92vw, 560px, calc(76vh * 0.8));
+    height: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;   /* fokus wajah; bisa ditimpa data "fokus" santri */
+    border-radius: 14px;
+  }
+}
+
+/* ==========================================================================
+   KUNCI SCROLL saat popup terbuka (kartu detail & lightbox)
+   Halaman di belakang tidak bisa di-scroll (mouse, sentuh, maupun keyboard).
+   ========================================================================== */
+html.is-scroll-locked {
+  overflow: hidden;
+  scrollbar-gutter: stable;   /* lebar halaman tidak bergeser saat scrollbar hilang */
+}
+body.is-scroll-locked {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+}
+/* Scroll di dalam popup tidak "bocor" ke halaman belakang */
+.modal-backdrop,
+.modal-card,
+.lb,
+.lb-stage,
+.lb-thumbs { overscroll-behavior: contain; }
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  #perjalanan .timeline-photos img,
+  #perjalanan .timeline-photos img:hover,
+  #perjalanan .timeline-photos img:active { transform: none; transition: none; }
+}
+
+/* Galeri: filter Ikhwan / Akhwat */
+.g-chips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 28px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  background: rgba(9, 12, 18, 0.06);
+}
+.g-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 0.9375rem/1 'Outfit', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.g-chip em {
+  font-style: normal;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(9, 12, 18, 0.08);
+}
+.g-chip:hover { background: rgba(9, 12, 18, 0.07); }
+.g-chip.on {
+  background: #0d1220;
+  color: #f3e3a6;
+  box-shadow: 0 4px 14px rgba(9, 12, 18, 0.22);
+}
+.g-chip.on em { background: rgba(217, 181, 74, 0.22); color: #d9b54a; }
+.g-chip:focus-visible { outline: 2px solid #d9b54a; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .g-chip { padding: 9px 14px; font-size: 0.875rem; }
 }

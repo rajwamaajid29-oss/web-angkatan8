@@ -9,6 +9,38 @@ const $$ = s => document.querySelectorAll(s);
 const A = ANGKATAN;
 const PAGE = document.body.dataset.page;
 
+/* ==========================================================================
+   Kunci scroll halaman saat popup (kartu detail / lightbox) terbuka.
+   Memakai teknik body position:fixed supaya benar-benar terkunci di desktop
+   maupun HP (iOS), lalu posisi scroll dikembalikan persis saat popup ditutup.
+   ========================================================================== */
+let scrollLockY = null;
+
+function setScrollLock(lock) {
+  const html = document.documentElement;
+  const body = document.body;
+  if (lock && scrollLockY === null) {
+    scrollLockY = window.scrollY;
+    body.style.top = `-${scrollLockY}px`;
+    html.classList.add('is-scroll-locked');
+    body.classList.add('is-scroll-locked');
+  } else if (!lock && scrollLockY !== null) {
+    const y = scrollLockY;
+    scrollLockY = null;
+    html.classList.remove('is-scroll-locked');
+    body.classList.remove('is-scroll-locked');
+    body.style.top = '';
+    window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+  }
+}
+
+/* Dipanggil setiap popup dibuka/ditutup: terkunci selama ada popup yang terbuka */
+function syncScrollLock() {
+  const m = document.getElementById('detailModal');
+  const l = document.getElementById('lb');
+  setScrollLock(!!((m && m.classList.contains('on')) || (l && l.classList.contains('on'))));
+}
+
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
@@ -152,7 +184,7 @@ burger.onclick = () => {
 };
 
 const handleScroll = () => {
-  const y = window.scrollY;
+  const y = scrollLockY !== null ? scrollLockY : window.scrollY;
   nav.classList.toggle('solid', PAGE !== 'home' || y > 40);
 };
 window.addEventListener('scroll', handleScroll, { passive: true });
@@ -188,13 +220,13 @@ function openModal(contentHtml) {
   $('#modalBody').innerHTML = contentHtml;
   modal.classList.add('on');
   modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 
 function closeModal() {
   modal.classList.remove('on');
   modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  syncScrollLock();
 }
 
 modalClose.onclick = closeModal;
@@ -328,13 +360,13 @@ function showLightbox(idx) {
 
   $('#lb').classList.add('on');
   $('#lb').setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 
 function closeLightbox() {
   $('#lb').classList.remove('on');
   $('#lb').setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = modal.classList.contains('on') ? 'hidden' : '';
+  syncScrollLock();
 }
 
 $('#lbX').onclick = closeLightbox;

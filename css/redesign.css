@@ -140,8 +140,7 @@ main { counter-reset: sec; overflow-x: clip; }
 .wali-card:hover { transform: none; box-shadow: none; }
 .wali-photo {
   border-radius: var(--radius-sm);
-  outline: 1px solid var(--acc);
-  outline-offset: 8px;
+  outline: none;
 }
 .wali-body { padding: 28px 4px 0; }
 .wali-body h3 {
@@ -369,7 +368,7 @@ html { scrollbar-color: var(--gold-deep) #090c12; }
   .wali-body { padding: 0; }
 }
 @media (max-width: 768px) {
-  .wali-photo { outline-offset: 6px; aspect-ratio: 4 / 4.4; margin: 0 6px; }
+  .wali-photo { aspect-ratio: 4 / 4.4; margin: 0 6px; }
 }
 
 /* Foto timeline & tab di HP */

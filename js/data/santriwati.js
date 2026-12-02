@@ -13,7 +13,7 @@ const SANTRIWATI = [
   { nama: 'Gelsy Ezza Fahira', kelas: '9', alamat: 'Bogor', hobi: 'Makeup lover', lanjut: 'SMK Generasi Madani', citaCita: 'MUA', quote: 'Semangat', foto: 'foto/santri-akhwat/Gelsy Ezza Fahira.jpg' },
   { nama: 'Luthfiya Marwa', kelas: '9', alamat: 'Bogor', hobi: 'Desain grafis', lanjut: 'SMK Pariwisata Metland Cileungsi', citaCita: 'Akuntan', quote: 'Pelan tapi pasti', foto: 'foto/santri-akhwat/Luthfiya Marwa.jpg' },
   { nama: 'Luthfiana Tyas Mardani', kelas: '9', alamat: 'Bogor', hobi: 'Dengerin musik & baca buku', lanjut: 'SMK Annisa', citaCita: 'Dokter spesialis penyakit dalam', quote: 'If you try, you can', foto: 'foto/santri-akhwat/Luthfiana Tyas.jpg' },
-  { nama: 'Nada', kelas: '9', alamat: '', hobi: '', lanjut: 'SMK Skill Village Islamic School', citaCita: '', quote: '', foto: 'foto/santri-akhwat/Nada Fitri Fajriyah.jpg' },
+  { nama: 'Nada Fitri Fajriyah', kelas: '9', alamat: '', hobi: '', lanjut: 'SMK Skill Village Islamic School', citaCita: '', quote: '', foto: 'foto/santri-akhwat/Nada Fitri Fajriyah.jpg' },
   { nama: 'Nuril Shabrina', kelas: '9', alamat: 'Bogor', hobi: 'Nyanyi & masak', lanjut: 'MAN 6 Filial MAN 1 Bogor', citaCita: 'Owner', quote: 'Fokus pada progres, bukan validasi', foto: 'foto/santri-akhwat/Nuril Shabrina.jpg' },
   { nama: 'Raisha Aliyya', kelas: '9', alamat: 'Bogor', hobi: 'Olahraga', lanjut: 'SMK PGRI 1 Cibinong', citaCita: 'Atlet', quote: 'Semangat', foto: 'foto/santri-akhwat/Raisya Aliyya.jpg' },
   { nama: 'Raisya Nur F', kelas: '9', alamat: 'Depok', hobi: 'Nonton film', lanjut: 'SMK Kesehatan Bhakti Insani', citaCita: 'Dokter spesialis penyakit dalam', quote: 'Berani mencoba, berani berkembang.', foto: 'foto/santri-akhwat/Raisya Nur F.jpg' },

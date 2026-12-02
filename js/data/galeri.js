@@ -1,101 +1,63 @@
 // Data Dokumentasi & Galeri Angkatan GENERATION X8
-const KATEGORI_GALERI = ['Semua', 'Halaqah & Ibadah', 'Kebersamaan & Asrama', 'Kegiatan & Lomba', 'Milad & Panggung Seni', 'Rihlah & Perpisahan'];
+// kategori: 'Ikhwan' | 'Akhwat' | 'Umum' (Umum hanya muncul di filter Semua)
+// Urutan array = urutan tampil: selang-seling Ikhwan/Akhwat.
+const KATEGORI_GALERI = ['Semua', 'Ikhwan', 'Akhwat'];
 
 const GALERI = [
-  {
-    kategori: 'Halaqah & Ibadah',
-    caption: 'Khataman Tasmi\' Al-Qur\'an 30 Juz di Masjid Utama',
-    tanggal: 'Maret 2025',
-    lokasi: 'Masjid Jami\' Ar-Rasyid',
-    src: img('galeri-khataman', 800, 1000),
-    w: 800, h: 1000
-  },
-  {
-    kategori: 'Milad & Panggung Seni',
-    caption: 'Penampilan Perkusi & Saman pada Malam Panggung Seni',
-    tanggal: 'Desember 2024',
-    lokasi: 'Auditorium Utama',
-    src: img('galeri-saman', 800, 600),
-    w: 800, h: 600
-  },
-  {
-    kategori: 'Kebersamaan & Asrama',
-    caption: 'Makan Bersama Talam Raya usai Puasa Arafah',
-    tanggal: 'Juni 2024',
-    lokasi: 'Serambi Asrama Putra',
-    src: img('galeri-talam', 800, 800),
-    w: 800, h: 800
-  },
-  {
-    kategori: 'Kegiatan & Lomba',
-    caption: 'Final Turnamen Futsal Piala Direktur Pondok',
-    tanggal: 'Oktober 2024',
-    lokasi: 'Lapangan Olahraga Pondok',
-    src: img('galeri-futsal', 800, 560),
-    w: 800, h: 560
-  },
-  {
-    kategori: 'Halaqah & Ibadah',
-    caption: 'Muroja\'ah Menjelang Senja di Pelataran Menara',
-    tanggal: 'Agustus 2024',
-    lokasi: 'Taman Santri',
-    src: img('galeri-murojaah', 800, 1050),
-    w: 800, h: 1050
-  },
-  {
-    kategori: 'Rihlah & Perpisahan',
-    caption: 'Rihlah Tafakkur Alam Angkatan ke Pegunungan Bromo',
-    tanggal: 'Februari 2025',
-    lokasi: 'Kawasan Bromo Tengger',
-    src: img('galeri-rihlah', 800, 600),
-    w: 800, h: 600
-  },
-  {
-    kategori: 'Kebersamaan & Asrama',
-    caption: 'Gotong Royong & Kerja Bakti Akbar Kebersihan Pondok',
-    tanggal: 'September 2023',
-    lokasi: 'Komp. Asrama Ar-Rasyid',
-    src: img('galeri-roan', 800, 600),
-    w: 800, h: 600
-  },
-  {
-    kategori: 'Milad & Panggung Seni',
-    caption: 'Pameran Kaligrafi Kontemporer Santriwati',
-    tanggal: 'November 2024',
-    lokasi: 'Galeri Seni Putri',
-    src: img('galeri-kaligrafi', 800, 950),
-    w: 800, h: 950
-  },
-  {
-    kategori: 'Kegiatan & Lomba',
-    caption: 'Debat Bahasa Arab antar Halaqah Senior',
-    tanggal: 'Mei 2024',
-    lokasi: 'Gedung Bahasa',
-    src: img('galeri-debat', 800, 600),
-    w: 800, h: 600
-  },
-  {
-    kategori: 'Rihlah & Perpisahan',
-    caption: 'Foto Bersama Pengurus OSIS Generation X8 Periode 2024',
-    tanggal: 'Januari 2025',
-    lokasi: 'Plaza Utama Pondok',
-    src: img('galeri-osis-bersama', 800, 560),
-    w: 800, h: 560
-  },
-  {
-    kategori: 'Halaqah & Ibadah',
-    caption: 'Sima\'an Kubro Santriwati Menjelang Wisuda',
-    tanggal: 'April 2025',
-    lokasi: 'Musholla As-Sakinah',
-    src: img('galeri-simaan', 800, 1000),
-    w: 800, h: 1000
-  },
-  {
-    kategori: 'Kebersamaan & Asrama',
-    caption: 'Diskusi Santai di Bawah Pohon Rindang Pondok',
-    tanggal: 'Juli 2023',
-    lokasi: 'Gazebo Literasi',
-    src: img('galeri-gazebo', 800, 600),
-    w: 800, h: 600
-  }
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g01.jpg', w: 1400, h: 1050 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g02.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g03.jpg', w: 1400, h: 1050 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g04.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g05.jpg', w: 1080, h: 720 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g06.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g07.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g08.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g09.jpg', w: 1400, h: 646 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g10.jpg', w: 960, h: 1280 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g11.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g12.jpg', w: 1296, h: 972 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g13.jpg', w: 787, h: 1400 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g14.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g15.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g16.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g17.jpg', w: 1400, h: 1050 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g18.jpg', w: 1080, h: 720 },
+  { kategori: 'Umum', caption: 'Dokumentasi Angkatan', tanggal: '', lokasi: '', src: 'foto/galeri/g19.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g20.jpg', w: 1400, h: 645 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g21.jpg', w: 960, h: 1280 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g22.jpg', w: 1400, h: 788 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g23.jpg', w: 960, h: 1280 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g24.jpg', w: 1280, h: 960 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g25.jpg', w: 1080, h: 720 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g26.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g27.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g28.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g29.jpg', w: 1280, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g30.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g31.jpg', w: 1050, h: 1400 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g32.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g33.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g34.jpg', w: 378, h: 284 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g35.jpg', w: 1050, h: 1400 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g36.jpg', w: 1080, h: 720 },
+  { kategori: 'Umum', caption: 'Dokumentasi Angkatan', tanggal: '', lokasi: '', src: 'foto/galeri/g37.jpg', w: 1050, h: 1400 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g38.jpg', w: 1400, h: 630 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g39.jpg', w: 1050, h: 1400 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g40.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g41.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g42.jpg', w: 1050, h: 1400 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g43.jpg', w: 1050, h: 1400 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g44.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g45.jpg', w: 1280, h: 963 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g46.jpg', w: 1280, h: 960 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g47.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g48.jpg', w: 1400, h: 1050 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g49.jpg', w: 960, h: 1280 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g50.jpg', w: 1280, h: 960 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g51.jpg', w: 960, h: 1280 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g52.jpg', w: 1400, h: 646 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g53.jpg', w: 1280, h: 960 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g54.jpg', w: 1080, h: 720 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g55.jpg', w: 1400, h: 630 },
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g56.jpg', w: 720, h: 500 }
 ];

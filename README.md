@@ -40,7 +40,6 @@ web-angkatan8/
     └── santri-akhwat/       # foto santriwati putri
 ```
 
-> `js/app.js`, `js/struktur.js`, dan `js/data/pengurus.js` adalah sisa versi lama dan tidak dipakai oleh halaman manapun.
 
 ## Menjalankan Lokal
 
@@ -145,3 +144,11 @@ tag `<link>` / `<script>` di file HTML (misalnya `style.css?v=4` jadi `?v=5`).
 - HTML5, CSS3, JavaScript (vanilla)
 - Font: Hanken Grotesk, Outfit, dan Playfair Display (Google Fonts)
 - Foto placeholder: [picsum.photos](https://picsum.photos)
+
+## Catatan Penting
+
+- **Nama file foto harus sama persis (huruf besar/kecil) dengan yang ditulis di `js/data/*.js`.**
+  Windows tidak membedakan, tetapi hosting (GitHub Pages / Netlify) membedakan, sehingga foto bisa rusak.
+- Setelah mengubah file `.js` / `.css`, naikkan angka `?v=` di semua file `.html` (sekarang `?v=30`)
+  supaya browser tidak memakai versi lama dari cache.
+- Halaman Organisasi hanya menampilkan bagan struktur (tanpa popup). Foto & nama OSIS di `js/data/osis.js` masih placeholder, ganti sesuai pengurus asli.

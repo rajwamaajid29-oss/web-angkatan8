@@ -8,9 +8,9 @@ const ANGKATAN = {
   tahunLulus: 2025,
   sosmed: {
     // GANTI link di bawah ini dengan akun asli angkatan
-    instagram: 'https://instagram.com',
-    tiktok: 'https://tiktok.com',
-    youtube: 'https://youtube.com'
+    instagram: 'https://www.instagram.com/abseist.08/',
+    tiktok: 'https://www.tiktok.com/@smp_ponpes_arrasyid',
+    youtube: 'https://www.youtube.com/@Pesantrentahfidzarrasyid20'
   },
   arti: 'Lazuardi berarti biru langit yang melambangkan keluasan ilmu, kemurnian niat, dan keteguhan iman. Santri putra dan santriwati putri belajar di sisi kampus yang berbeda, namun selalu dinaungi langit doa yang sama.',
   cerita: [
@@ -32,7 +32,7 @@ const ANGKATAN = {
       teks: 'Rutinitas menghafal kian intensif, mulai aktif dalam kegiatan organisasi, kepanitiaan, serta perlombaan antar-pesantren.',
       detail: 'Pembentukan karakter kepemimpinan, ujian tasmi\' hafalan 5 & 10 juz, serta pengembangan minat bahasa dan sains.',
       highlight: 'Tasmi\' Akbar & LDKS Santri',
-      fotos: [img('journey2022a', 900, 600), img('journey2022b', 900, 600)]
+      fotos: ['foto/perjalanan/2023-ikhwan.jpg', 'foto/perjalanan/2023-akhwat.jpg']
     },
     {
       tahun: 2024,

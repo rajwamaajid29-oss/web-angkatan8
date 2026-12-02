@@ -998,9 +998,9 @@ h3 {
   cursor: zoom-in;
 }
 
+.wali-card[data-wali]:focus,
 .wali-card[data-wali]:focus-visible {
-  outline: 3px solid var(--acc);
-  outline-offset: 3px;
+  outline: none;
 }
 
 .wali-photo img {
@@ -1498,7 +1498,7 @@ h3 {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  cursor: pointer;
+  cursor: zoom-in;
 }
 
 .ot-node img {
@@ -1513,10 +1513,15 @@ h3 {
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
+.ot-node:hover img { transform: scale(1.06); }
+
+.ot-node:focus,
+.ot-node:focus-visible {
+  outline: none;
+}
+
 .ot-node.lg img { width: 104px; height: 104px; }
 .ot-node.xl img { width: 132px; height: 132px; }
-
-.ot-node:hover img { transform: scale(1.06); }
 
 .ot-text {
   margin-top: 14px;
@@ -1542,12 +1547,6 @@ h3 {
 .ot-node.lg .ot-text span { font-size: 0.875rem; }
 .ot-node.xl .ot-text strong { font-size: 1.1rem; }
 .ot-node.xl .ot-text span { font-size: 0.875rem; }
-
-.ot-node:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 6px;
-  border-radius: var(--radius-sm);
-}
 
 /* Garis penghubung */
 .ot-stem {

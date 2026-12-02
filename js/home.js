@@ -414,10 +414,7 @@ html($('#gGrid'), previewList.map((g, i) => `
     <div class="gallery-img-box">
       <img src="${g.src}" alt="${esc(g.caption)}" loading="lazy">
     </div>
-    <div class="gallery-overlay">
-      <span class="gallery-cat">${esc(g.kategori)}</span>
-      <div class="gallery-caption">${esc(g.caption)}</div>
-    </div>
+    <div class="gallery-overlay"></div>
   </div>
 `).join(''));
 

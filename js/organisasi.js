@@ -4,13 +4,14 @@
 
 let activeWing = 'ikhwan';
 
-const personAttrs = p => `data-nama="${esc(p.nama)}" data-jabatan="${esc(p.jabatan)}" data-tugas="${esc(p.tugas || '')}" data-foto="${esc(p.foto)}" tabindex="0" role="button" aria-label="Lihat amanah ${esc(p.nama)} - ${esc(p.jabatan)}"`;
+/* Bila foto gagal dimuat (offline / link rusak), pakai avatar inisial agar tidak kosong */
+const FOTO_FALLBACK = `onerror="this.onerror=null;this.src=avatar(this.alt||'?')"`;
 
 /* Satu node di bagan: foto bulat, nama, jabatan */
 function renderNode(p, size = '', label = p.jabatan) {
   return `
-    <div class="ot-node ${size}" ${personAttrs(p)}>
-      <img src="${p.foto}" alt="${esc(p.nama)}" loading="lazy">
+    <div class="ot-node ${size}" data-nama="${esc(p.nama)}" data-jabatan="${esc(p.jabatan)}" data-foto="${esc(p.foto)}" tabindex="0" role="button" aria-label="Lihat foto ${esc(p.nama)}">
+      <img src="${p.foto}" alt="${esc(p.nama)}" loading="lazy" ${FOTO_FALLBACK}>
       <div class="ot-text">
         <strong>${esc(p.nama)}</strong>
         <span>${esc(label)}</span>
@@ -30,7 +31,7 @@ function renderPicker() {
     const total = o.inti.length + o.bidang.reduce((n, b) => n + b.anggota.length, 0);
     return `
       <a class="org-card rv" href="#${key}" data-key="${key}" aria-label="Buka struktur ${esc(o.label)}">
-        <img src="${o.foto}" alt="" loading="lazy">
+        <img src="${o.foto}" alt="" loading="lazy" ${FOTO_FALLBACK}>
         <div class="org-card-shade"></div>
         <div class="org-card-body">
           <span class="org-card-tag">${WING_META[key].badge}</span>
@@ -94,95 +95,29 @@ function route() {
   window.scrollTo({ top: 0 });
 }
 
-/* Modal Detail Amanah OSIS */
-function showOrgDetail(data) {
-  const wing = activeWing === 'ikhwan' ? 'OSIS Ikhwan' : 'OSIS Akhwat';
-  const tugas = data.tugas || 'Mengawal tata tertib dan jalannya program kegiatan santri di pesantren.';
-  const ico = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
-  const item = (icon, label, value, full) => `
-    <div class="modal-info-item${full ? ' full' : ''}">
-      <span class="mi-ico">${icon}</span>
-      <div class="mi-txt"><small>${label}</small><strong>${value}</strong></div>
-    </div>`;
-
-  const modalHtml = `
-    <div class="modal-header-hero">
-      <img src="${data.foto}" alt="">
-      <div class="modal-header-shade"></div>
-      <div class="modal-avatar-box">
-        <img src="${data.foto}" alt="${esc(data.nama)}">
-      </div>
-    </div>
-    <div class="modal-content">
-      <h3>${esc(data.nama)}</h3>
-      <div class="modal-badge-row">
-        <span class="modal-pill">${STAR_SVG} ${esc(data.jabatan)}</span>
-        <span class="modal-pill">${wing}</span>
-        <span class="modal-pill">Periode 2024–2025</span>
-      </div>
-      <div class="modal-info-grid">
-        ${item(ico('<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'), 'Jabatan', esc(data.jabatan))}
-        ${item(ico('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'), 'Organisasi', wing)}
-        ${item(ico('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'), 'Amanah &amp; Tanggung Jawab Utama', esc(tugas), true)}
-      </div>
-      <div class="modal-quote-wrap">
-        <div class="modal-quote-label">Pesan Kepemimpinan</div>
-        <blockquote class="modal-quote">Kepemimpinan di pondok bukan tentang kehormatan, melainkan tentang pengorbanan dan keteladanan akhlak.</blockquote>
-      </div>
-    </div>
-  `;
-  openModal(modalHtml);
-
-  /* Foto bisa diklik untuk diperbesar, sama seperti modal santri */
-  const avatarBox = $('.modal-avatar-box');
-  const openPhoto = () => {
-    setupLightbox([{
-      src: data.foto,
-      caption: data.nama,
-      kategori: wing,
-      lokasi: data.jabatan,
-      face: true,
-      pos: ''
-    }]);
-    showLightbox(0);
-  };
-  avatarBox.classList.add('is-clickable');
-  avatarBox.setAttribute('role', 'button');
-  avatarBox.setAttribute('tabindex', '0');
-  avatarBox.setAttribute('aria-label', `Lihat foto ${data.nama}`);
-  avatarBox.onclick = openPhoto;
-  avatarBox.onkeydown = e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhoto(); }
-  };
+/* Klik foto pengurus -> hanya memperbesar foto (tanpa kartu detail) */
+function bukaFoto(node) {
+  setupLightbox([{
+    src: node.dataset.foto,
+    caption: node.dataset.nama,
+    kategori: activeWing === 'ikhwan' ? 'OSIS Ikhwan' : 'OSIS Akhwat',
+    lokasi: node.dataset.jabatan,
+    face: true,
+    pos: ''
+  }]);
+  showLightbox(0);
 }
 
-// Click / Keydown on tree nodes
-$('#orgTree').onclick = e => {
+$('#orgTree').addEventListener('click', e => {
   const node = e.target.closest('.ot-node');
-  if (node) {
-    showOrgDetail({
-      nama: node.dataset.nama,
-      jabatan: node.dataset.jabatan,
-      tugas: node.dataset.tugas,
-      foto: node.dataset.foto
-    });
-  }
-};
+  if (node) bukaFoto(node);
+});
 
-$('#orgTree').onkeydown = e => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    const node = e.target.closest('.ot-node');
-    if (node) {
-      e.preventDefault();
-      showOrgDetail({
-        nama: node.dataset.nama,
-        jabatan: node.dataset.jabatan,
-        tugas: node.dataset.tugas,
-        foto: node.dataset.foto
-      });
-    }
-  }
-};
+$('#orgTree').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const node = e.target.closest('.ot-node');
+  if (node) { e.preventDefault(); bukaFoto(node); }
+});
 
 $('#orgCards').onclick = e => {
   const card = e.target.closest('.org-card');
