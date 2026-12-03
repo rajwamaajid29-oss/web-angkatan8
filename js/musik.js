@@ -4,8 +4,9 @@
 
    Perilaku:
    - Saat website dibuka, lagu langsung dicoba diputar otomatis. Browser sering
-     memblokir suara otomatis, jadi kalau diblokir muncul layar sambutan "Masuk";
-     satu ketukan di mana saja pada layar itu langsung memutar lagu.
+     memblokir suara otomatis; di kunjungan pertama tampil intro animasi tanpa
+     tombol, lalu lagu diputar saat intro selesai. Jika browser menolak,
+     sentuhan pertama di mana saja langsung memutar lagu.
    - Setelah dimulai, lagu + posisinya disimpan di sessionStorage, sehingga
      musik dilanjutkan di halaman berikutnya (situs ini multi-halaman, jadi
      ada jeda sepersekian detik saat berpindah halaman).
@@ -321,12 +322,14 @@
   function save(force) {
     if (unloading || !started) return;
     const now = Date.now();
-    if (!force && now - lastSave < 1000) return;
+    if (!force && now - lastSave < 500) return;
     lastSave = now;
+    const pos = pendingSeek != null ? pendingSeek : (audio.currentTime || 0);   // metadata belum siap: jangan timpa posisi dengan 0
     sesi.set({
       started: true, index, ui,
-      time: audio.currentTime || 0,
+      time: pos,
       playing: (wantPlay || gestureArmed) && !allBad,   // gestureArmed: menunggu ketukan pertama, niat putar tetap tercatat
+      adv: wantPlay && !audio.paused && !allBad,        // true hanya jika lagu benar-benar sedang berjalan (dipakai untuk kompensasi waktu)
       ts: now
     });
   }
@@ -440,56 +443,44 @@
     GEST.forEach(n => document.removeEventListener(n, onGesture, true));
   }
 
-/* ---------- Layar sambutan (gerbang masuk) ----------
-     Browser melarang suara otomatis sebelum pengunjung menyentuh halaman.
-     Kalau percobaan putar otomatis diblokir di kunjungan pertama, tampilkan
-     layar sambutan. Ketukan/klik di layar ini dihitung sebagai interaksi,
-     jadi lagu langsung berbunyi saat pengunjung "masuk". */
-  let gateEl = null;
-  function showGate() {
-    if (gateEl || !document.body) return;
+/* ---------- Intro animasi (kunjungan pertama) ----------
+     Animasi perkenalan berjalan sendiri tanpa tombol. Begitu selesai, website
+     terbuka dan lagu otomatis diputar. Catatan: sebagian browser (terutama HP)
+     menolak suara otomatis sebelum ada sentuhan sama sekali. Jika itu terjadi,
+     sentuhan pertama di mana saja langsung memutar lagu (tanpa layar tambahan). */
+  const INTRO_MS = reduceMotion.matches ? 1200 : 3600;
+  let introEl = null;
+  function showIntro() {
+    if (introEl || !document.body) return;
     const nama = (typeof ANGKATAN !== 'undefined' && ANGKATAN.nama) || 'GENERATION X8';
     const sub = (typeof ANGKATAN !== 'undefined' && ANGKATAN.pesantren) || '';
-    gateEl = document.createElement('div');
-    gateEl.className = 'xp-gate';
-    gateEl.setAttribute('role', 'dialog');
-    gateEl.setAttribute('aria-modal', 'true');
-    gateEl.setAttribute('aria-label', 'Selamat datang di ' + nama);
-    gateEl.innerHTML =
-      '<div class="xp-gate-box">' +
-        '<img class="xp-gate-logo" src="' + LOGO + '" alt="" decoding="async">' +
-        '<p class="xp-gate-eyebrow">Selamat datang di</p>' +
-        '<h2 class="xp-gate-title"></h2>' +
-        (sub ? '<p class="xp-gate-sub"></p>' : '') +
-        '<button type="button" class="xp-gate-btn">' + I.note + '<span>Masuk &amp; Putar Musik</span></button>' +
-        '<p class="xp-gate-hint">Ketuk di mana saja untuk masuk</p>' +
+    introEl = document.createElement('div');
+    introEl.className = 'xp-intro-screen';
+    introEl.setAttribute('role', 'presentation');
+    introEl.style.setProperty('--intro-ms', INTRO_MS + 'ms');
+    introEl.innerHTML =
+      '<div class="xp-in-box">' +
+        '<span class="xp-in-ring" aria-hidden="true"></span>' +
+        '<img class="xp-in-logo" src="' + LOGO + '" alt="" decoding="async">' +
+        '<p class="xp-in-eyebrow">Selamat datang di</p>' +
+        '<h2 class="xp-in-title"></h2>' +
+        (sub ? '<p class="xp-in-sub"></p>' : '') +
+        '<span class="xp-in-line" aria-hidden="true"><i></i></span>' +
       '</div>';
-    gateEl.querySelector('.xp-gate-title').textContent = nama;
-    if (sub) gateEl.querySelector('.xp-gate-sub').textContent = sub;
-    document.body.appendChild(gateEl);
-    document.documentElement.classList.add('xp-gate-open');
-    const go = e => { if (e && e.cancelable) e.preventDefault(); enterFromGate(); };
-    gateEl.addEventListener('click', go);
-    gateEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') go(e); });
-    const btn = gateEl.querySelector('.xp-gate-btn');
-    if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* abaikan */ } }
+    introEl.querySelector('.xp-in-title').textContent = nama;
+    if (sub) introEl.querySelector('.xp-in-sub').textContent = sub;
+    document.body.appendChild(introEl);
+    document.documentElement.classList.add('xp-intro-open');
+    setTimeout(endIntro, INTRO_MS);
   }
-  function hideGate() {
-    if (!gateEl) return;
-    const g = gateEl;
-    gateEl = null;
-    document.documentElement.classList.remove('xp-gate-open');
+  function endIntro() {
+    if (!introEl) return;
+    const g = introEl;
+    introEl = null;
+    document.documentElement.classList.remove('xp-intro-open');
     g.classList.add('is-leaving');
-    setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 520);
-  }
-  function enterFromGate() {
-    if (!gateEl) return;
-    hideGate();
-    disarmGesture();
-    autoFirst = false;
-    setStatus('', '');
-    requestPlay();         // dipanggil langsung di dalam event ketukan, jadi diizinkan browser
-    save(true);
+    setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 700);
+    if (!wantPlay && !allBad) requestPlay();     // intro selesai: putar lagu (kalau belum jalan)
   }
 
   /* ---------- Putar / jeda ---------- */
@@ -522,7 +513,6 @@
           wantPlay = false;
           setStatus(autoFirst ? 'Ketuk di mana saja untuk memutar musik.' : 'Tekan play untuk lanjut.', 'info');
           armGestureResume();
-          if (autoFirst) showGate();                      // kunjungan pertama: layar sambutan supaya musik langsung jalan saat masuk
           render();
           save(true);
         } else {
@@ -690,10 +680,23 @@
   }
 
   /* ---------- Simpan saat pindah halaman ---------- */
+  document.addEventListener('click', e => {                 // simpan posisi tepat sebelum pindah halaman lewat tautan
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a) save(true);
+  }, true);
   window.addEventListener('pagehide', () => { save(true); unloading = true; });
   window.addEventListener('beforeunload', () => { save(true); unloading = true; });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
-  window.addEventListener('pageshow', e => { if (e.persisted) unloading = false; }); // kembali via bfcache
+  window.addEventListener('pageshow', e => {                 // kembali via bfcache (tombol Back): browser menjeda audio, lanjutkan dari posisi terakhir
+    if (!e.persisted) return;
+    unloading = false;
+    const T = sesi.get();
+    if (Number.isInteger(T.index) && T.index >= 0 && T.index < LIST.length && T.started) {
+      const resumeAt = (+T.time || 0) + (T.adv && T.ts ? Math.min(Math.max(0, (Date.now() - T.ts) / 1000), 30) : 0);
+      if (T.index !== index || audio.paused) load(T.index, resumeAt);
+      if (T.playing) requestPlay();
+    }
+  });
 
   /* ---------- Mulai ---------- */
   let autoFirst = false;
@@ -702,9 +705,10 @@
     started = true;
     ui = 'mini';                                       // awal masuk: bar kecil, kartu besar muncul setelah diketuk
     load(index, 0);
+    showIntro();                                       // intro animasi, lagu dicoba diputar sejak awal & lagi saat intro selesai
     requestPlay();
   } else if (started) {
-    const elapsed = S.playing && S.ts ? Math.max(0, (Date.now() - S.ts) / 1000) : 0;
+    const elapsed = S.adv && S.ts ? Math.max(0, (Date.now() - S.ts) / 1000) : 0;
     const resumeAt = (+S.time || 0) + Math.min(elapsed, 30);   // kompensasi jeda pindah halaman
     load(index, resumeAt);
     if (S.playing) requestPlay();

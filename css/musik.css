@@ -378,46 +378,39 @@ body.has-xplayer.xp-open footer .footer-copy { padding-bottom: 290px; }
 @keyframes xp-cover-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .xp-cover.is-swap { animation: none; } }
 
-
 /* ==========================================================================
-   LAYAR SAMBUTAN (gerbang masuk) - muncul hanya jika browser memblokir
-   putar otomatis di kunjungan pertama. Ketukan di sini memutar lagu.
+   INTRO ANIMASI (kunjungan pertama) - berjalan sendiri, tanpa tombol.
    ========================================================================== */
-html.xp-gate-open, html.xp-gate-open body { overflow: hidden; }
-.xp-gate {
+html.xp-intro-open, html.xp-intro-open body { overflow: hidden; }
+.xp-intro-screen {
   position: fixed; inset: 0; z-index: 1000;
   display: grid; place-items: center;
-  padding: 24px calc(24px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
+  padding: 24px;
   background:
-    radial-gradient(90% 70% at 50% 0%, rgba(217, 181, 74, 0.18), transparent 60%),
-    rgba(9, 12, 18, 0.96);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  color: #fff; text-align: center; cursor: pointer;
+    radial-gradient(90% 70% at 50% 0%, rgba(217, 181, 74, 0.2), transparent 60%),
+    #090c12;
+  color: #fff; text-align: center;
   font-family: var(--display, 'Outfit', system-ui, sans-serif);
-  -webkit-tap-highlight-color: transparent;
-  animation: xp-gate-in 0.45s ease both;
+  animation: xp-in-bg 0.4s ease both;
 }
-.xp-gate.is-leaving { opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; pointer-events: none; }
-.xp-gate-box { display: flex; flex-direction: column; align-items: center; max-width: 440px; }
-.xp-gate-logo { width: 96px; height: 96px; object-fit: contain; margin-bottom: 22px; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5)); }
-.xp-gate-eyebrow { margin: 0 0 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-.xp-gate-title { margin: 0; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; font-weight: 700; letter-spacing: 0.02em; color: #f3e3a6; }
-.xp-gate-sub { margin: 10px 0 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7); }
-.xp-gate-btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  margin-top: 30px; height: 52px; padding: 0 26px 0 12px;
-  border: 0; border-radius: 999px; cursor: pointer;
-  background: #d9b54a; color: #090c12;
-  font: inherit; font-size: 1rem; font-weight: 700; letter-spacing: 0.02em;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-.xp-gate-btn svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #090c12; color: #d9b54a; box-sizing: border-box; }
-.xp-gate-btn:hover { transform: translateY(-2px); background: #f3e3a6; }
-.xp-gate-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.xp-gate-hint { margin: 16px 0 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); }
-@keyframes xp-gate-in { from { opacity: 0; } to { opacity: 1; } }
+.xp-intro-screen.is-leaving { opacity: 0; visibility: hidden; transform: scale(1.04); transition: opacity 0.65s ease, transform 0.65s ease, visibility 0s linear 0.65s; pointer-events: none; }
+.xp-in-box { position: relative; display: flex; flex-direction: column; align-items: center; max-width: 440px; }
+.xp-in-ring { position: absolute; top: -14px; width: 124px; height: 124px; border-radius: 50%; border: 1px solid rgba(217, 181, 74, 0.55); opacity: 0; animation: xp-in-ring 1.8s ease-out 0.2s both; }
+.xp-in-logo { position: relative; width: 96px; height: 96px; object-fit: contain; margin-bottom: 24px; filter: drop-shadow(0 10px 28px rgba(217, 181, 74, 0.25)); opacity: 0; animation: xp-in-logo 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.xp-in-eyebrow { margin: 0 0 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); opacity: 0; animation: xp-in-up 0.8s ease 0.8s both; }
+.xp-in-title { margin: 0; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; font-weight: 700; letter-spacing: 0.02em; color: #f3e3a6; opacity: 0; animation: xp-in-title 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; }
+.xp-in-sub { margin: 10px 0 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7); opacity: 0; animation: xp-in-up 0.8s ease 1.5s both; }
+.xp-in-line { display: block; width: 140px; height: 2px; margin-top: 34px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; opacity: 0; animation: xp-in-up 0.6s ease 1.7s both; }
+.xp-in-line i { display: block; height: 100%; width: 100%; background: #d9b54a; transform-origin: left; transform: scaleX(0); animation: xp-in-fill calc(var(--intro-ms, 3600ms) - 1.8s) linear 1.8s both; }
+@keyframes xp-in-bg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xp-in-logo { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes xp-in-ring { 0% { opacity: 0.9; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes xp-in-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes xp-in-title { from { opacity: 0; transform: translateY(14px); letter-spacing: 0.18em; } to { opacity: 1; transform: translateY(0); letter-spacing: 0.02em; } }
+@keyframes xp-in-fill { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .xp-gate { animation: none; }
-  .xp-gate.is-leaving { transition: none; }
+  .xp-intro-screen, .xp-in-ring, .xp-in-logo, .xp-in-eyebrow, .xp-in-title, .xp-in-sub, .xp-in-line { animation: none; opacity: 1; }
+  .xp-in-ring { display: none; }
+  .xp-in-line i { animation: none; transform: scaleX(1); }
+  .xp-intro-screen.is-leaving { transition: opacity 0.3s ease; transform: none; }
 }
