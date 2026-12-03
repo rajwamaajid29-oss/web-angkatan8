@@ -421,3 +421,108 @@ html.xp-intro-open, html.xp-intro-open body { overflow: hidden; }
 .xp-intro-screen.is-wait .xp-in-hint { visibility: visible; animation: xp-in-up 0.5s ease both, xp-in-blink 1.6s ease-in-out 0.5s infinite; }
 @keyframes xp-in-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .xp-intro-screen.is-wait .xp-in-hint { animation: none; opacity: 1; } }
+
+/* ==========================================================================
+   MOBILE: pemutar kecil jadi BULATAN di kanan bawah.
+   Bulatan = cover lagu (berputar saat lagu jalan). Ketuk bulatan -> buka
+   kartu penuh. Tombol play/jeda kecil menempel di pojok kiri-atas bulatan.
+   Kartu penuh tetap lebar seperti sebelumnya.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .xp.is-mini { left: auto; right: 14px; display: block; }
+
+  .xp .xp-mini {
+    width: 60px; height: 60px; max-width: none;
+    padding: 0; gap: 0;
+    border-radius: 50%;
+    overflow: visible;
+    border: 1.5px solid rgba(217, 181, 74, 0.7);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  }
+  .xp .xp-mini-open {
+    position: relative; flex: none;
+    width: 100%; height: 100%;
+    padding: 0; gap: 0;
+    border-radius: 50%;
+  }
+  .xp .xp-mini .xp-thumb {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    box-shadow: none;
+    animation: xp-spin 10s linear infinite;
+    animation-play-state: paused;
+  }
+  .xp.is-playing .xp-mini .xp-thumb { animation-play-state: running; }
+  .xp .xp-mini .xp-cover.is-logo { padding: 22%; }
+
+  /* lubang tengah ala piringan */
+  .xp .xp-mini-open::after {
+    content: ''; position: absolute; left: 50%; top: 50%;
+    width: 10px; height: 10px; margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: #0d1119;
+    box-shadow: 0 0 0 1.5px rgba(217, 181, 74, 0.7);
+    pointer-events: none;
+  }
+
+  /* teks & equalizer disembunyikan, sisakan bulatan saja */
+  .xp .xp-mini-txt, .xp .xp-mini-open .xp-eq, .xp .xp-mini-next { display: none; }
+
+  /* tombol play/jeda: lencana di pojok bulatan */
+  .xp .xp-mini .xp-play-sm {
+    position: absolute; top: -8px; left: -8px;
+    width: 30px; height: 30px;
+    box-shadow: 0 0 0 2px #0d1119, 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+  .xp .xp-mini .xp-play-sm svg { width: 13px; height: 13px; }
+  .xp .xp-mini .xp-play-sm .i-play { margin-left: 1px; }
+
+  .xp.is-fresh .xp-mini { border-color: rgba(217, 181, 74, 0.9); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .xp .xp-mini .xp-thumb { animation: none; }
+}
+
+/* ==========================================================================
+   DESKTOP: pemutar diperkecil (kartu penuh & bar kecil), sekitar 85%.
+   ========================================================================== */
+@media (min-width: 641px) {
+  .xp { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+  /* bar kecil */
+  .xp .xp-mini { width: 264px; padding: 6px 7px 6px 6px; border-radius: 12px; }
+  .xp .xp-mini-open { gap: 9px; }
+  .xp .xp-thumb { width: 36px; height: 36px; border-radius: 6px; }
+  .xp .xp-mini-title { font-size: 0.82rem; }
+  .xp .xp-mini-artist { font-size: 0.68rem; }
+  .xp .xp-play-sm { width: 34px; height: 34px; }
+  .xp .xp-play-sm svg { width: 15px; height: 15px; }
+
+  /* kartu penuh */
+  .xp .xp-card { width: 292px; padding: 11px 14px 10px; border-radius: 14px; }
+  .xp .xp-head { margin-bottom: 10px; }
+  .xp .xp-state { font-size: 0.625rem; }
+  .xp .xp-pos { font-size: 0.6875rem; }
+  .xp .xp-head .xp-min { width: 24px; height: 24px; }
+  .xp .xp-head .xp-min svg { width: 14px; height: 14px; }
+  .xp .xp-hero { gap: 11px; }
+  .xp .xp-frame { width: 68px; height: 68px; border-radius: 7px; }
+  .xp .xp-card .xp-title { font-size: 1.05rem; }
+  .xp .xp-card .xp-artist { margin-top: 3px; font-size: 0.8rem; }
+  .xp .xp-album { font-size: 0.6875rem; }
+  .xp .xp-card .xp-prog { margin-top: 12px; }
+  .xp .xp-card .xp-times { font-size: 0.625rem; }
+  .xp .xp-card .xp-play { width: 40px; height: 40px; }
+  .xp .xp-card .xp-play svg { width: 17px; height: 17px; }
+  .xp .xp-card .xp-ic { width: 32px; height: 32px; }
+  .xp .xp-card .xp-ic svg { width: 17px; height: 17px; }
+  .xp .xp-ctrl .xp-vol .xp-ic { width: 30px; height: 30px; }
+  .xp .xp-ctrl .xp-vol:hover .xp-range, .xp .xp-ctrl .xp-vol:focus-within .xp-range { width: 60px; }
+  .xp .xp-nextup { gap: 10px; margin-top: 8px; padding-top: 8px; }
+  .xp .xp-nextup-thumb { width: 30px; height: 30px; }
+  .xp .xp-nextup-txt b { font-size: 0.75rem; }
+  .xp .xp-nextup-txt em { font-size: 0.625rem; }
+
+  body.has-xplayer footer .footer-copy { padding-bottom: 80px; }
+  body.has-xplayer.xp-open footer .footer-copy { padding-bottom: 250px; }
+}

@@ -61,5 +61,8 @@ const GALERI = [
   { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g55.jpg', w: 1400, h: 630 },
   { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g56.jpg', w: 720, h: 500 },
   { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g57.jpg', w: 720, h: 500 },
-  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g58.jpg', w: 720, h: 500 }
+  { kategori: 'Akhwat', caption: 'Santriwati (Akhwat)', tanggal: '', lokasi: '', src: 'foto/galeri/g58.jpg', w: 720, h: 500 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g59.jpg', w: 720, h: 500 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g60.jpg', w: 720, h: 500 },
+  { kategori: 'Ikhwan', caption: 'Santri Putra (Ikhwan)', tanggal: '', lokasi: '', src: 'foto/galeri/g61.jpg', w: 720, h: 500 }
 ];
