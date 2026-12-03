@@ -22,18 +22,22 @@ web-angkatan8/
 ├── css/
 │   ├── style.css            # styling dasar (termasuk tampilan HP)
 │   ├── redesign.css         # lapisan gaya editorial
-│   └── layout.css           # lapisan TATA LETAK terbaru (dimuat paling akhir)
+│   ├── layout.css           # lapisan TATA LETAK terbaru
+│   └── musik.css            # gaya pemutar musik latar (dimuat paling akhir)
 ├── js/
 │   ├── common.js            # navbar, footer, modal profil santri, lightbox
 │   ├── home.js              # logika beranda
 │   ├── santri.js            # logika halaman santri
+│   ├── musik.js             # pemutar musik latar (kontrol, playlist, lanjut antarhalaman)
 │   ├── organisasi.js · prestasi.js · galeri.js
 │   └── data/                # semua isi konten ada di sini
 │       ├── angkatan.js      # nama, tagline, cerita, perjalanan
 │       ├── santri.js        # data santri putra
 │       ├── santriwati.js    # data santriwati putri
 │       ├── waliKelas.js · osis.js · prestasi.js · galeri.js
+│       ├── musik.js         # daftar lagu musik latar
 │       └── img.js           # helper foto placeholder
+├── audio/                   # file MP3 musik latar (lihat audio/README.md)
 └── foto/
     ├── header/              # foto slider beranda
     ├── santri-ikhwan/       # foto santri putra
@@ -54,6 +58,8 @@ npx serve .
 ```
 
 Lalu buka `http://localhost:8000`.
+
+Catatan: `python -m http.server` tidak mendukung HTTP Range, jadi geser progress bar musik tidak berfungsi saat uji lokal. Pakai `npx serve .` atau Live Server (VS Code) jika ingin menguji pemutar musik; di hosting sungguhan tidak ada masalah.
 
 ## Menambah / Mengganti Foto Santri
 
@@ -120,10 +126,26 @@ Semua teks ada di `js/data/`, jadi tidak perlu menyentuh HTML:
 | Struktur OSIS | `js/data/osis.js` |
 | Prestasi | `js/data/prestasi.js` |
 | Galeri dan kategori | `js/data/galeri.js` |
+| Daftar lagu musik latar | `js/data/musik.js` (file MP3 di folder `audio/`) |
 | Foto slider beranda | folder `foto/header/` (dipakai di `angkatan.js`) |
 
 Field data santri: `nama`, `kelas` (`9.1` / `9.2`), `alamat`, `hobi`, `lanjut`, `citaCita`, `quote`, `foto`.
 Field yang dikosongkan akan tampil sebagai "Belum diisi" di profil.
+
+## Musik Latar
+
+Pemutar musik mengambang ada di pojok kanan bawah semua halaman.
+
+- **Putar otomatis saat masuk.** Lagu langsung dicoba diputar begitu website dibuka. Browser sering memblokir suara otomatis, jadi jika diblokir muncul **layar sambutan "Masuk & Putar Musik"** di kunjungan pertama; satu ketukan di mana saja pada layar itu langsung memutar lagu. Ubah `putarOtomatis: false` di `js/data/musik.js` untuk mematikannya.
+- Kontrol: Play/Pause, Next, Previous, progress bar (bisa diklik/digeser, juga dengan panah keyboard), durasi, volume, dan visualizer.
+- Pemutar bisa dikecilkan (mode mini). Di HP, pemutar langsung tampil mini setelah dimulai supaya tidak menutupi konten.
+- Setelah pengunjung menekan play, musik **dilanjutkan di halaman berikutnya** (lagu dan posisinya diingat selama tab terbuka). Karena situs ini multi-halaman, ada jeda singkat saat berpindah halaman. Jika browser (terutama iPhone) menahan putar otomatis, sentuhan pertama di halaman baru melanjutkan musik.
+- Lagu yang filenya tidak ada dilewati otomatis. Jika semuanya gagal, tampil pesan singkat dan website tetap normal.
+- Di iPhone, slider volume disembunyikan karena iOS mengatur volume lewat tombol fisik.
+
+Cara memasukkan MP3: lihat **`audio/README.md`**. Daftar lagu diatur di `js/data/musik.js`.
+
+> Lagu-lagu yang direncanakan adalah rekaman berhak cipta. Folder `audio/` sengaja dikosongkan; baca bagian hak cipta di `audio/README.md` sebelum mempublikasikan file audio.
 
 ## Deploy ke GitHub Pages
 
