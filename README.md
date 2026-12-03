@@ -136,7 +136,7 @@ Field yang dikosongkan akan tampil sebagai "Belum diisi" di profil.
 
 Pemutar musik mengambang ada di pojok kanan bawah semua halaman.
 
-- **Intro animasi + putar otomatis.** Saat website pertama kali dibuka, tampil intro animasi (logo dan nama angkatan) tanpa tombol; begitu selesai, lagu otomatis diputar. Beberapa browser (terutama HP) menolak suara otomatis sebelum ada sentuhan sama sekali; jika itu terjadi, sentuhan pertama di mana saja langsung memutar lagu. Ubah `putarOtomatis: false` di `js/data/musik.js` untuk mematikan intro dan putar otomatis.
+- **Intro animasi + putar otomatis.** Saat website pertama kali dibuka, tampil intro animasi (logo dan nama angkatan). Jika browser mengizinkan, web langsung terbuka dan lagu berbunyi. Jika browser memblokir suara otomatis (umum di HP), di akhir intro muncul "Ketuk untuk masuk"; ketukan itu membuka web dan langsung memutar lagu. Ubah `putarOtomatis: false` di `js/data/musik.js` untuk mematikan intro dan putar otomatis.
 - Kontrol: Play/Pause, Next, Previous, progress bar (bisa diklik/digeser, juga dengan panah keyboard), durasi, volume, dan visualizer.
 - Pemutar bisa dikecilkan (mode mini). Di HP, pemutar langsung tampil mini setelah dimulai supaya tidak menutupi konten.
 - Setelah pengunjung menekan play, musik **dilanjutkan di halaman berikutnya** (lagu dan posisinya diingat selama tab terbuka). Karena situs ini multi-halaman, ada jeda singkat saat berpindah halaman. Jika browser (terutama iPhone) menahan putar otomatis, sentuhan pertama di halaman baru melanjutkan musik.

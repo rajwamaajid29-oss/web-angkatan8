@@ -414,3 +414,10 @@ html.xp-intro-open, html.xp-intro-open body { overflow: hidden; }
   .xp-in-line i { animation: none; transform: scaleX(1); }
   .xp-intro-screen.is-leaving { transition: opacity 0.3s ease; transform: none; }
 }
+
+/* Petunjuk di akhir intro (hanya jika lagu diblokir browser) */
+.xp-in-hint { margin: 18px 0 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #d9b54a; opacity: 0; visibility: hidden; }
+.xp-intro-screen.is-wait { cursor: pointer; }
+.xp-intro-screen.is-wait .xp-in-hint { visibility: visible; animation: xp-in-up 0.5s ease both, xp-in-blink 1.6s ease-in-out 0.5s infinite; }
+@keyframes xp-in-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .xp-intro-screen.is-wait .xp-in-hint { animation: none; opacity: 1; } }

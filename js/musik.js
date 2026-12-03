@@ -447,7 +447,7 @@
      Animasi perkenalan berjalan sendiri tanpa tombol. Begitu selesai, website
      terbuka dan lagu otomatis diputar. Catatan: sebagian browser (terutama HP)
      menolak suara otomatis sebelum ada sentuhan sama sekali. Jika itu terjadi,
-     sentuhan pertama di mana saja langsung memutar lagu (tanpa layar tambahan). */
+     di akhir intro muncul "Ketuk untuk masuk"; ketukan itu membuka web dan memutar lagu. */
   const INTRO_MS = reduceMotion.matches ? 1200 : 3600;
   let introEl = null;
   function showIntro() {
@@ -466,12 +466,13 @@
         '<h2 class="xp-in-title"></h2>' +
         (sub ? '<p class="xp-in-sub"></p>' : '') +
         '<span class="xp-in-line" aria-hidden="true"><i></i></span>' +
+        '<p class="xp-in-hint">Ketuk untuk masuk</p>' +
       '</div>';
     introEl.querySelector('.xp-in-title').textContent = nama;
     if (sub) introEl.querySelector('.xp-in-sub').textContent = sub;
     document.body.appendChild(introEl);
     document.documentElement.classList.add('xp-intro-open');
-    setTimeout(endIntro, INTRO_MS);
+    setTimeout(finishIntro, INTRO_MS);
   }
   function endIntro() {
     if (!introEl) return;
@@ -480,8 +481,26 @@
     document.documentElement.classList.remove('xp-intro-open');
     g.classList.add('is-leaving');
     setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 700);
-    if (!wantPlay && !allBad) requestPlay();     // intro selesai: putar lagu (kalau belum jalan)
   }
+  /* Animasi selesai: kalau lagu sudah berbunyi (browser mengizinkan atau pengunjung sudah menyentuh layar),
+     langsung masuk. Kalau diblokir, tampilkan "Ketuk untuk masuk": ketukan itu membuka web DAN memutar lagu. */
+  function finishIntro() {
+    if (!introEl) return;
+    if (!wantPlay && !allBad) requestPlay();
+    setTimeout(() => {
+      if (!introEl) return;
+      if ((wantPlay && !audio.paused) || allBad) { endIntro(); return; }
+      introEl.classList.add('is-wait');
+      const tap = e => {
+        if (e.type === 'keydown' && e.key === 'Tab') return;
+        INTRO_EVENTS.forEach(n => document.removeEventListener(n, tap, true));
+        if (!wantPlay) { setStatus('', ''); requestPlay(); }   // dipanggil di dalam event sentuhan, jadi diizinkan browser
+        endIntro();
+      };
+      INTRO_EVENTS.forEach(n => document.addEventListener(n, tap, true));
+    }, 450);
+  }
+  const INTRO_EVENTS = ['pointerup', 'click', 'touchend', 'keydown'];
 
   /* ---------- Putar / jeda ---------- */
   function requestPlay() {
