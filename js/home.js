@@ -31,7 +31,6 @@ $('#hSocial').innerHTML = Object.keys(A.sosmed).map(k => `
 const totalMembers = SANTRI.length + SANTRIWATI.length;
 const statsData = [
   [totalMembers, 'Anggota', 1],
-  [PRESTASI.length, 'Prestasi', 1],
   [A.tahunLulus, 'Lulus', 0]
 ];
 

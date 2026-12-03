@@ -365,7 +365,7 @@ main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
 .sec .wali-card { align-items: start; }
 
 /* Gerakan hover halus pada kartu */
-.member-card, .gallery-item, .prestasi-card, .org-card {
+.member-card, .gallery-item, .org-card {
   transition-timing-function: var(--ease-out);
 }
 

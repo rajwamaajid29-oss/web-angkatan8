@@ -11,14 +11,13 @@ di-hosting di GitHub Pages / Netlify / hosting statis lainnya.
 | `index.html` | Beranda: hero slider, tentang angkatan, perjalanan 2022 – 2025, wali kelas, cuplikan santri, cuplikan galeri |
 | `santri.html` | Daftar lengkap santri (putra) dan santriwati (putri) dengan pencarian, tab, dan filter kelas |
 | `organisasi.html` | Struktur organisasi OSIS Ikhwan & Akhwat |
-| `prestasi.html` | Jejak prestasi angkatan |
 | `galeri.html` | Galeri dokumentasi dengan filter kategori dan lightbox |
 
 ## Struktur Folder
 
 ```
 web-angkatan8/
-├── index.html · santri.html · organisasi.html · prestasi.html · galeri.html
+├── index.html · santri.html · organisasi.html · galeri.html
 ├── css/
 │   ├── style.css            # styling dasar (termasuk tampilan HP)
 │   ├── redesign.css         # lapisan gaya editorial
@@ -29,12 +28,12 @@ web-angkatan8/
 │   ├── home.js              # logika beranda
 │   ├── santri.js            # logika halaman santri
 │   ├── musik.js             # pemutar musik latar (kontrol, playlist, lanjut antarhalaman)
-│   ├── organisasi.js · prestasi.js · galeri.js
+│   ├── organisasi.js · galeri.js
 │   └── data/                # semua isi konten ada di sini
 │       ├── angkatan.js      # nama, tagline, cerita, perjalanan
 │       ├── santri.js        # data santri putra
 │       ├── santriwati.js    # data santriwati putri
-│       ├── waliKelas.js · osis.js · prestasi.js · galeri.js
+│       ├── waliKelas.js · osis.js · galeri.js
 │       ├── musik.js         # daftar lagu musik latar
 │       └── img.js           # helper foto placeholder
 ├── audio/                   # file MP3 musik latar (lihat audio/README.md)
@@ -124,7 +123,6 @@ Semua teks ada di `js/data/`, jadi tidak perlu menyentuh HTML:
 | Data santriwati putri | `js/data/santriwati.js` |
 | Wali kelas | `js/data/waliKelas.js` |
 | Struktur OSIS | `js/data/osis.js` |
-| Prestasi | `js/data/prestasi.js` |
 | Galeri dan kategori | `js/data/galeri.js` |
 | Daftar lagu musik latar | `js/data/musik.js` (file MP3 di folder `audio/`) |
 | Foto slider beranda | folder `foto/header/` (dipakai di `angkatan.js`) |

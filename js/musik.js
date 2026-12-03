@@ -671,9 +671,25 @@
       case 'next': step(1); break;
       case 'mute': toggleMute(); break;
       case 'min': ui = 'mini'; render(); save(true); break;
-      case 'expand': ui = 'full'; render(); save(true); break;
+      case 'expand': ui = 'full'; baseY = window.scrollY; render(); save(true); break;
     }
   });
+
+  /* Kartu penuh menutup (jadi bulatan) saat pengunjung mengetuk/klik di mana saja di luar pemutar */
+  document.addEventListener('click', e => {
+    if (ui !== 'full' || root.contains(e.target)) return;
+    ui = 'mini'; baseY = null; render(); save(true);
+  });
+
+  /* Kartu penuh otomatis menutup (jadi bulatan) saat halaman di-scroll ke bawah */
+  let baseY = null;                                   // titik awal scroll saat kartu terbuka
+  window.addEventListener('scroll', () => {
+    if (ui !== 'full') { baseY = null; return; }
+    const y = window.scrollY;
+    if (baseY === null) { baseY = y; return; }
+    if (y < baseY) { baseY = y; return; }             // scroll ke atas: geser titik awal
+    if (y - baseY > 40) { ui = 'mini'; baseY = null; render(); save(true); }
+  }, { passive: true });
   el.range.addEventListener('input', () => setVolume(el.range.value / 100));
 
   /* ---------- Media Session (tombol di layar kunci / headset) ---------- */

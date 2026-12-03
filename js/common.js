@@ -60,7 +60,6 @@ const STAR_SVG = `<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
 const PAGE_TITLES = {
   home: 'Beranda',
   organisasi: 'Struktur Organisasi OSIS',
-  prestasi: 'Jejak Prestasi',
   galeri: 'Dokumentasi Galeri',
   santri: 'Keluarga Angkatan'
 };
@@ -71,7 +70,6 @@ const MENU = [
   ['index.html', 'Home', 'home'],
   ['organisasi.html', 'Organisasi', 'organisasi'],
   ['santri.html', 'Santri', 'santri'],
-  ['prestasi.html', 'Prestasi', 'prestasi'],
   ['galeri.html', 'Galeri', 'galeri']
 ];
 
@@ -182,6 +180,13 @@ burger.onclick = () => {
   const isOpen = nav.classList.toggle('open');
   burger.setAttribute('aria-expanded', String(isOpen));
 };
+
+/* Menu HP menutup saat pengunjung mengetuk di mana saja di luar tombol menu */
+document.addEventListener('click', e => {
+  if (!nav.classList.contains('open') || burger.contains(e.target)) return;
+  nav.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+});
 
 const handleScroll = () => {
   const y = scrollLockY !== null ? scrollLockY : window.scrollY;
