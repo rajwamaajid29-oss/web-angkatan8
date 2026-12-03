@@ -29,11 +29,11 @@ const MUSIK = {
   aktif: true,          // ubah ke false untuk menyembunyikan pemutar musik
   putarOtomatis: true,  // true = musik langsung diputar saat website dibuka (lihat catatan di bawah)
   volumeAwal: 0.7,      // 0 (senyap) sampai 1 (penuh), dipakai saat pertama kali
-  fadeMs: 600,          // lama suara naik pelan saat lagu mulai (0 = tanpa fade)
+  fadeMs: 1000,          // lama suara naik pelan saat lagu mulai (0 = tanpa fade)
 
   lagu: [
     { judul: 'The Best of Both Worlds', artis: 'Hannah Montana', file: 'audio/best-of-both-worlds-hannah-montana.mp3' },
-    { judul: 'Lebih Baik',           artis: 'CJR',             file: 'audio/lebih-baik-cjr.mp3' },
-    { judul: 'Monokrom',             artis: 'Tulus',           file: 'audio/monokrom-tulus.mp3' },
+    { judul: 'Lebih Baik', artis: 'CJR', file: 'audio/lebih-baik-cjr.mp3' },
+    { judul: 'Monokrom', artis: 'Tulus', file: 'audio/monokrom-tulus.mp3' },
   ]
 };

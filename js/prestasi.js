@@ -63,7 +63,7 @@ function renderPrestasiGrid(category = 'Semua') {
   html($('#pGrid'), filtered.map((p, i) => `
     <article class="prestasi-card rv" data-nama="${esc(p.nama)}" tabindex="0" role="button" aria-label="Lihat detail prestasi: ${esc(p.nama)}">
       <div class="prestasi-photo">
-        <img src="${p.foto}" alt="${esc(p.nama)}" loading="lazy">
+        <img src="${p.foto}" alt="${esc(p.nama)}" loading="lazy" onerror="this.onerror=null;this.src=avatar(this.alt)">
         <span class="prestasi-cat-badge">${esc(p.kategori)}</span>
         <span class="prestasi-year-badge">${p.tahun}</span>
       </div>
@@ -85,10 +85,10 @@ function showPrestasiModal(nama) {
 
   const modalHtml = `
     <div class="modal-header-hero">
-      <img src="${p.foto}" alt="">
+      <img src="${p.foto}" alt="" onerror="this.onerror=null;this.src=avatar('Prestasi')">
       <div class="modal-header-shade"></div>
       <div class="modal-avatar-box" style="border-radius: var(--radius-sm); width: 110px; height: 80px; bottom: -30px;">
-        <img src="${p.foto}" alt="${esc(p.nama)}">
+        <img src="${p.foto}" alt="${esc(p.nama)}" onerror="this.onerror=null;this.src=avatar(this.alt)">
       </div>
     </div>
     <div class="modal-content" style="padding-top: 48px;">

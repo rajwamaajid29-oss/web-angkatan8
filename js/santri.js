@@ -48,7 +48,7 @@ function renderMembers() {
   html($('#members'), filtered.map(m => `
     <div class="member-card rv" data-name="${esc(m.nama)}" tabindex="0" role="button" aria-label="Lihat profil ${esc(m.nama)}">
       <div class="member-photo">
-        <img src="${m.foto}" alt="${esc(m.nama)}" loading="lazy"${fokusStyle(m)}>
+        <img src="${m.foto}" alt="${esc(m.nama)}" loading="lazy"${fokusStyle(m)} onerror="this.onerror=null;this.src=avatar(this.alt)">
       </div>
       <div class="member-info">
         <h4>${esc(m.nama)}</h4>

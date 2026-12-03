@@ -77,7 +77,7 @@ const MENU = [
 document.body.insertAdjacentHTML('afterbegin', `
   <header id="nav">
     <div class="wrap bar">
-      <a href="index.html" class="brand" aria-label="Beranda ${esc(A.nama)}">
+      <a href="index.html" class="brand" id="brand" aria-label="Beranda ${esc(A.nama)}">
         <img class="brand-logo" src="foto/logo/logo.png" alt="" width="41" height="46">
         <span>${esc(A.singkat)}</span>
       </a>
@@ -252,10 +252,10 @@ function openMemberModal(member, gender) {
 
   const modalHtml = `
     <div class="modal-header-hero">
-      <img src="${member.foto}" alt="">
+      <img src="${member.foto}" alt="" onerror="this.onerror=null;this.src=avatar('Santri')">
       <div class="modal-header-shade"></div>
       <div class="modal-avatar-box">
-        <img src="${member.foto}" alt="Foto ${esc(member.nama)}" style="--zoom:${member.zoom || 1};--ty:${member.zoomY || 0}px">
+        <img src="${member.foto}" alt="Foto ${esc(member.nama)}" style="--zoom:${member.zoom || 1};--ty:${member.zoomY || 0}px" onerror="this.onerror=null;this.src=avatar(this.alt)">
       </div>
     </div>
     <div class="modal-content">
@@ -350,6 +350,7 @@ function showLightbox(idx) {
   };
   lbImg.style.objectPosition = item.pos || '';
   lbImg.onload = setOrientation;
+  lbImg.onerror = () => { lbImg.onerror = null; lbImg.src = avatar(item.caption || 'Foto'); };
   lbImg.src = item.src;
   if (lbImg.complete) setOrientation();
   lbImg.alt = item.caption || 'Foto Angkatan';

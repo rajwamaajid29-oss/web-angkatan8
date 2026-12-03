@@ -39,7 +39,7 @@ function renderGallery() {
   html($('#gGrid'), currentFilteredGallery.map((g, idx) => `
     <div class="gallery-item in" data-idx="${idx}" tabindex="0" role="button" aria-label="Lihat foto: ${esc(g.caption)}">
       <div class="gallery-img-box">
-        <img src="${g.src}" alt="${esc(g.caption)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">
+        <img src="${g.src}" alt="${esc(g.caption)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=avatar(this.alt)">
       </div>
       <div class="gallery-overlay"></div>
     </div>

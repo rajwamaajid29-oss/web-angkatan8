@@ -47,8 +47,6 @@ let timer = null;
 const n = A.slides.length;
 
 $('#slides').innerHTML = A.slides.map((s, i) => `
-  <div class="sbg ${i === 0 ? 'on' : ''}" style="background-image:url('${s.src}')"></div>
-`).join('') + A.slides.map((s, i) => `
   <img src="${s.src}" alt="${esc(s.alt)}" class="${i === 0 ? 'on' : ''}"${s.pos ? ` style="object-position:${s.pos}"` : ''}>
 `).join('');
 
@@ -59,7 +57,6 @@ $('#dots').innerHTML = A.slides.map((_, i) => `
 function showSlide(i) {
   si = (i + n) % n;
   $$('#slides img').forEach((e, k) => e.classList.toggle('on', k === si));
-  $$('#slides .sbg').forEach((e, k) => e.classList.toggle('on', k === si));
   $$('#dots button').forEach((e, k) => e.classList.toggle('on', k === si));
   clearInterval(timer);
   timer = setInterval(() => showSlide(si + 1), 3000);
@@ -260,7 +257,7 @@ showTimelineItem(0);
 $('#waliGrid').innerHTML = WALI.map((w, i) => `
   <article class="wali-card rv" data-wali="${i}" tabindex="0" role="button" aria-label="Lihat foto ${esc(w.nama)}">
     <div class="wali-photo">
-      <img src="${w.foto}" alt="${esc(w.nama)}" loading="lazy">
+      <img src="${w.foto}" alt="${esc(w.nama)}" loading="lazy" onerror="this.onerror=null;this.src=avatar(this.alt)">
     </div>
     <div class="wali-body">
       <h3>${esc(w.nama)}</h3>
@@ -338,7 +335,7 @@ function renderMembers() {
   html($('#members'), shown.map((m, i) => `
     <div class="member-card rv" data-name="${esc(m.nama)}" tabindex="0" role="button" aria-label="Lihat profil ${esc(m.nama)}">
       <div class="member-photo">
-        <img src="${m.foto}" alt="${esc(m.nama)}" loading="lazy"${fokusStyle(m)}>
+        <img src="${m.foto}" alt="${esc(m.nama)}" loading="lazy"${fokusStyle(m)} onerror="this.onerror=null;this.src=avatar(this.alt)">
       </div>
       <div class="member-info">
         <h4>${esc(m.nama)}</h4>
@@ -411,7 +408,7 @@ setupLightbox(GALERI);
 html($('#gGrid'), previewList.map((g, i) => `
   <div class="gallery-item rv" data-idx="${i}" tabindex="0" role="button" aria-label="Perbesar foto: ${esc(g.caption)}">
     <div class="gallery-img-box">
-      <img src="${g.src}" alt="${esc(g.caption)}" loading="lazy">
+      <img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" onerror="this.onerror=null;this.src=avatar(this.alt)">
     </div>
     <div class="gallery-overlay"></div>
   </div>

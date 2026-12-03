@@ -11,7 +11,7 @@ const FOTO_FALLBACK = `onerror="this.onerror=null;this.src=avatar(this.alt||'?')
 function renderNode(p, size = '', label = p.jabatan) {
   return `
     <div class="ot-node ${size}" data-nama="${esc(p.nama)}" data-jabatan="${esc(p.jabatan)}" data-foto="${esc(p.foto)}" tabindex="0" role="button" aria-label="Lihat foto ${esc(p.nama)}">
-      <img src="${p.foto}" alt="${esc(p.nama)}" loading="lazy" ${FOTO_FALLBACK}>
+      <img src="${p.foto}" alt="${esc(p.nama)}" loading="lazy" onerror="this.onerror=null;this.src=avatar(this.alt)">
       <div class="ot-text">
         <strong>${esc(p.nama)}</strong>
         <span>${esc(label)}</span>
@@ -31,7 +31,7 @@ function renderPicker() {
     const total = o.inti.length + o.bidang.reduce((n, b) => n + b.anggota.length, 0);
     return `
       <a class="org-card rv" href="#${key}" data-key="${key}" aria-label="Buka struktur ${esc(o.label)}">
-        <img src="${o.foto}" alt="" loading="lazy" ${FOTO_FALLBACK}>
+        <img src="${o.foto}" alt="" loading="lazy" onerror="this.onerror=null;this.src=avatar('OSIS')">
         <div class="org-card-shade"></div>
         <div class="org-card-body">
           <span class="org-card-tag">${WING_META[key].badge}</span>

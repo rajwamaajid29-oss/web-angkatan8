@@ -11,10 +11,10 @@ const SANTRI = [
   { nama: 'Faqih Haidar Hilmi', kelas: '9.1', alamat: 'Bogor', hobi: 'Futsal', lanjut: 'SMKN 2 Kota Bekasi', citaCita: 'Atlet', quote: 'Juara lahir dari persiapan, kerja keras, dan belajar dari kesalahan.', foto: 'foto/santri-ikhwan/Faqih Haidar Hilmi.jpg' },
   { nama: 'Fathir Al Furqon', kelas: '9.2', alamat: 'Depok', hobi: 'Balap Mobil', lanjut: 'SMK Insan Kreativ', citaCita: 'Mekanik', quote: '"Fokus Pada Proses, Maka Hasil Akan Mengikuti"', foto: 'foto/santri-ikhwan/Fathir Al Furqon.jpg' },
   { nama: 'Iqbal Dzulfaqor', kelas: '9.1', alamat: 'Depok', hobi: 'Futsal', lanjut: 'SMK Wikrama garut', citaCita: 'CEO', quote: '"Diam itu emas"', foto: 'foto/santri-ikhwan/Iqbal Dzulfaqor.jpg' },
-  { nama: 'Muhammad Fajar Aghnia Mahdani ', kelas: '9.2', alamat: 'Bogor', hobi: 'Drawing', lanjut: 'SMK Plus Trimtsa', citaCita: 'Perawat', quote: '"Hidupmu aturan mu"', foto: 'foto/santri-ikhwan/Muhammad Fajar Aghnia Mahdani.jpg' },
+  { nama: 'Muhammad Fajar Aghnia Mahdani', kelas: '9.2', alamat: 'Bogor', hobi: 'Drawing', lanjut: 'SMK Plus Trimtsa', citaCita: 'Perawat', quote: '"Hidupmu aturan mu"', foto: 'foto/santri-ikhwan/Muhammad Fajar Aghnia Mahdani.jpg' },
   { nama: 'Muhammad Saldo Ramadhan', kelas: '9.1', alamat: 'Bogor', hobi: 'Main Gitar', lanjut: 'SMAIT Amalia', citaCita: 'Musisi', quote: '', foto: 'foto/santri-ikhwan/Muhammad Saldo Ramadhan.jpg' },
   { nama: 'Muhammad Yardan Abid', kelas: '9.2', alamat: 'Depok', hobi: 'Badminton', lanjut: 'SMK Pelita Nusantara', citaCita: 'CEO', quote: '', foto: 'foto/santri-ikhwan/Muhammad Yardan Abid.jpg' },
   { nama: 'Rajwa Dhia Maajid', kelas: '9.2', alamat: 'Depok', hobi: 'Futsal', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Rajwa Dhia Maajid.jpg' },
-  { nama: 'Thoriq Muplih Farikhin ', kelas: '9.2', alamat: 'Depok', hobi: 'Ngoding', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Thoriq Muplih Farikhin.jpg' },
+  { nama: 'Thoriq Muplih Farikhin', kelas: '9.2', alamat: 'Depok', hobi: 'Ngoding', lanjut: 'SMK Skill Village Islamic School', citaCita: 'Programmer', quote: '', foto: 'foto/santri-ikhwan/Thoriq Muplih Farikhin.jpg' },
   { nama: 'Uwais Al Qorya', kelas: '9.2', alamat: 'Depok', hobi: 'Futsal', lanjut: 'SMK Skill Village Islamic School', citaCita: 'CEO', quote: '', foto: 'foto/santri-ikhwan/Uwais Al Qorya.jpg' },
 ];

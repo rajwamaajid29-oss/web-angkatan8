@@ -20,6 +20,6 @@ const SANTRIWATI = [
   { nama: 'Salsabila Izzatussalam', kelas: '9', alamat: 'Depok', hobi: 'Baca & nonton', lanjut: 'SMK Al-Muhajirin Depok', citaCita: 'Pengusaha sukses', quote: 'Âme libre', foto: 'foto/santri-akhwat/Salsabila Izzatussalam.jpg' },
   { nama: 'Shafa Husnaini', kelas: '9', alamat: 'Bogor', hobi: 'Baca buku', lanjut: 'SMA Muhammadiyah Cileungsi', citaCita: 'Wanita karier', quote: 'Belajar dari kesalahan', foto: 'foto/santri-akhwat/Shafa Husnaini.jpg' },
   { nama: 'Siti Annisa Rahmania', kelas: '9', alamat: 'Bogor', hobi: 'Mendengarkan musik', lanjut: 'SMK Annisa', citaCita: 'Dokter', quote: 'Bloom at your own peace', foto: 'foto/santri-akhwat/Siti Annisa Rahmania.jpg' }, 
-  { nama: 'Siti Annisa', kelas: '9', alamat: 'Bogor', hobi: 'Travelling', lanjut: 'SMKN 1 Bojonggede', citaCita: 'Pengusaha', quote: 'Gagal bukan berarti selesai', foto: 'foto/santri-akhwat/Siti Annisa.jpg' },
+  { nama: 'Siti Annisa ', kelas: '9', alamat: 'Bogor', hobi: 'Travelling', lanjut: 'SMKN 1 Bojonggede', citaCita: 'Pengusaha', quote: 'Gagal bukan berarti selesai', foto: 'foto/santri-akhwat/Siti Annisa.jpg' },
   { nama: 'Syahidah Putri C', kelas: '9', alamat: 'Depok', hobi: 'Masak', lanjut: 'SMK Yappa Depok', citaCita: 'Jadi mahasiswa UPI', quote: 'Bertahan juga termasuk sebuah keberanian', foto: 'foto/santri-akhwat/Syahidah Putri C.jpg' },
 ];

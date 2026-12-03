@@ -7,9 +7,10 @@
      memblokir suara otomatis; di kunjungan pertama tampil intro animasi tanpa
      tombol, lalu lagu diputar saat intro selesai. Jika browser menolak,
      sentuhan pertama di mana saja langsung memutar lagu.
-   - Setelah dimulai, lagu + posisinya disimpan di sessionStorage, sehingga
-     musik dilanjutkan di halaman berikutnya (situs ini multi-halaman, jadi
-     ada jeda sepersekian detik saat berpindah halaman).
+   - Setelah dimulai, lagu + posisinya disimpan di sessionStorage. Saat pindah
+     halaman, lagu terus berbunyi sampai halaman lama dilepas lalu dilanjutkan
+     langsung dari posisi terakhir di volume penuh (tanpa fade keluar/masuk),
+     jadi perpindahan menu terasa halus dan nyambung.
    - Lagu yang filenya tidak ada dilewati; kalau semuanya gagal, pemutar
      menampilkan pesan singkat dan website tetap berjalan normal.
    ========================================================================== */
@@ -78,6 +79,7 @@
   let lastSave = 0;
   let fadeRaf = 0;
   let rafId = 0;
+  let resumeWithoutFade = false;   // lanjutan setelah pindah halaman: bunyikan langsung di volume penuh
   const bad = new Array(LIST.length).fill(false);
 
   /* ---------- Ikon (gaya sama dengan ikon situs: garis bulat) ---------- */
@@ -346,7 +348,7 @@
     const t0 = performance.now();
     const step = now => {
       const k = clamp((now - t0) / FADE, 0, 1);
-      audio.volume = vol * k;
+      audio.volume = vol * (k * k * (3 - 2 * k));            // kurva halus (smoothstep)
       if (k < 1) fadeRaf = requestAnimationFrame(step);
     };
     fadeRaf = requestAnimationFrame(step);
@@ -376,7 +378,7 @@
     index = i;
     loadedIndex = i;
     pendingSeek = seekTo > 0 ? seekTo : null;
-    audio.preload = 'metadata';
+    audio.preload = 'auto';
     audio.src = LIST[i].file;
     audio.load();
     if (pendingSeek) { try { audio.currentTime = pendingSeek; } catch (e) { /* diatur lagi di loadedmetadata */ } }
@@ -513,7 +515,9 @@
     if (loadedIndex !== index) load(index, 0);
     wantPlay = true;
     const i = index;
-    if (VOL_OK && FADE && !muted && !reduceMotion.matches) audio.volume = 0;
+    const instant = resumeWithoutFade;   // lanjutan lintas halaman: jangan fade-in, langsung penuh
+    resumeWithoutFade = false;
+    if (!instant && VOL_OK && FADE && !muted && !reduceMotion.matches) audio.volume = 0;
     let p;
     try { p = audio.play(); } catch (e) { p = null; }
     render();
@@ -521,7 +525,7 @@
       p.then(() => {
         if (i !== index) return;
         disarmGesture();
-        fadeIn();
+        if (instant) applyVolume(); else fadeIn();
         save(true);
       }).catch(err => {
         if (i !== index) return;
@@ -715,21 +719,87 @@
   }
 
   /* ---------- Simpan saat pindah halaman ---------- */
-  document.addEventListener('click', e => {                 // simpan posisi tepat sebelum pindah halaman lewat tautan
+  /* Pindah halaman tetap mulus untuk telinga: lagu TIDAK di-fade-out dan tidak
+     dipotong lebih awal. Audio terus berbunyi sampai halaman lama dilepas, lalu
+     di halaman baru langsung dilanjutkan dari posisi yang sudah dikompensasi
+     (tanpa fade-in). Halaman tetap memudar secara visual lewat css/layout.css.
+     Tautan juga di-prefetch saat disentuh/di-hover supaya halaman berikutnya
+     terbuka lebih cepat dan jeda suara makin pendek. */
+  const LEAVE_MS = 260;   // = lama halaman memudar keluar (css/layout.css)
+  let leaving = false;
+  const internalUrl = a => {
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+    let u; try { u = new URL(a.href, location.href); } catch (err) { return null; }
+    if (!/^(https?|file):$/.test(u.protocol) || u.origin !== location.origin) return null;
+    if (u.pathname === location.pathname && u.search === location.search) return null;   // hash / halaman yang sama
+    return u;
+  };
+  // Tautan ke halaman yang sedang dibuka (mis. menu aktif atau logo): jangan muat
+  // ulang halaman, cukup gulir ke atas supaya musik tidak terputus sama sekali.
+  const samePageNoHash = a => {
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return false;
+    let u; try { u = new URL(a.href, location.href); } catch (err) { return false; }
+    return u.origin === location.origin && u.pathname === location.pathname && u.search === location.search && !u.hash;
+  };
+  document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (a) save(true);
+    if (!a) return;
+    save(true);                                             // simpan posisi tepat sebelum pindah halaman lewat tautan
+    if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const u = internalUrl(a);
+    if (!u) {
+      if (samePageNoHash(a)) {                              // halaman ini juga: gulir ke atas, lagu tetap jalan
+        e.preventDefault();
+        if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* abaikan */ } }
+        window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+      return;
+    }
+    if (reduceMotion.matches) return;                       // gerakan dikurangi: pindah biasa
+    e.preventDefault();
+    leaving = true;
+    document.documentElement.classList.add('pt-leave');     // halaman memudar keluar (lihat css/layout.css)
+    const go = () => {
+      save(true);
+      location.href = u.href;
+      setTimeout(() => {                                    // navigasi batal/gagal: kembalikan tampilan
+        leaving = false;
+        document.documentElement.classList.remove('pt-leave');
+      }, 2500);
+    };
+    setTimeout(go, LEAVE_MS);                               // lagu tetap berbunyi sampai halaman berganti
   }, true);
+  const prefetched = new Set();
+  const prefetch = e => {
+    const u = internalUrl(e.target.closest && e.target.closest('a[href]'));
+    if (!u || prefetched.has(u.href)) return;
+    prefetched.add(u.href);
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = u.href;
+    document.head.appendChild(l);
+  };
+  document.addEventListener('pointerover', prefetch, { passive: true });
+  document.addEventListener('touchstart', prefetch, { passive: true });
   window.addEventListener('pagehide', () => { save(true); unloading = true; });
   window.addEventListener('beforeunload', () => { save(true); unloading = true; });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
   window.addEventListener('pageshow', e => {                 // kembali via bfcache (tombol Back): browser menjeda audio, lanjutkan dari posisi terakhir
     if (!e.persisted) return;
     unloading = false;
+    leaving = false;
+    document.documentElement.classList.remove('pt-leave');
+    applyVolume();
     const T = sesi.get();
     if (Number.isInteger(T.index) && T.index >= 0 && T.index < LIST.length && T.started) {
       const resumeAt = (+T.time || 0) + (T.adv && T.ts ? Math.min(Math.max(0, (Date.now() - T.ts) / 1000), 30) : 0);
-      if (T.index !== index || audio.paused) load(T.index, resumeAt);
-      if (T.playing) requestPlay();
+      if (T.index !== index) {
+        load(T.index, resumeAt);
+      } else {
+        pendingSeek = resumeAt > 0 ? resumeAt : null;           // elemen audio & buffer masih hidup: cukup geser posisi
+        try { audio.currentTime = resumeAt; } catch (err) { /* diatur lagi saat metadata siap */ }
+        renderProgress();
+      }
+      if (T.playing) { resumeWithoutFade = true; requestPlay(); }
     }
   });
 
@@ -746,7 +816,10 @@
     const elapsed = S.adv && S.ts ? Math.max(0, (Date.now() - S.ts) / 1000) : 0;
     const resumeAt = (+S.time || 0) + Math.min(elapsed, 30);   // kompensasi jeda pindah halaman
     load(index, resumeAt);
-    if (S.playing) requestPlay();
+    if (S.playing) {
+      resumeWithoutFade = !!S.adv;                             // lanjutan lintas halaman: langsung penuh
+      requestPlay();
+    }
   }
   updateMediaSession();
   render();

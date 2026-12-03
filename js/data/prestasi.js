@@ -1,4 +1,5 @@
 // Data Prestasi Angkatan GENERATION X8
+// Ganti path foto dengan file asli di folder foto/prestasi/ saat tersedia
 const PRESTASI = [
   {
     nama: 'Juara 1 Musabaqah Hifdzil Qur\'an 20 Juz Putra',
@@ -7,7 +8,7 @@ const PRESTASI = [
     tingkat: 'Tingkat Nasional',
     tahun: 2024,
     deskripsi: 'Meraih predikat terbaik dalam ajang Musabaqah Tahfidz Nasional antar Pesantren se-Indonesia, dengan tajwid dan fashahah mumtaz.',
-    foto: img('prestasi-tahfidz1', 800, 600)
+    foto: 'foto/prestasi/prestasi-tahfidz1.jpg'
   },
   {
     nama: 'Juara 1 Debat Bahasa Arab Pesantren Cup',
@@ -16,7 +17,7 @@ const PRESTASI = [
     tingkat: 'Tingkat Provinsi',
     tahun: 2024,
     deskripsi: 'Menunjukkan kefasihan retorika dan penguasaan argumen ilmiah berbahasa Arab fushah menghadapi 24 pondok pesantren unggulan.',
-    foto: img('prestasi-debat', 800, 600)
+    foto: 'foto/prestasi/prestasi-debat.jpg'
   },
   {
     nama: 'Juara 2 Olimpiade Sains Matematika Terintegrasi',
@@ -25,7 +26,7 @@ const PRESTASI = [
     tingkat: 'Tingkat Nasional',
     tahun: 2024,
     deskripsi: 'Kompetisi sains madrasah dan pesantren yang menguji penguasaan kalkulus lanjutan, aljabar, dan integrasi studi keislaman.',
-    foto: img('prestasi-sains', 800, 600)
+    foto: 'foto/prestasi/prestasi-sains.jpg'
   },
   {
     nama: 'Juara 1 Musabaqah Khaththil Qur\'an (Kaligrafi)',
@@ -34,7 +35,7 @@ const PRESTASI = [
     tingkat: 'Tingkat Provinsi',
     tahun: 2023,
     deskripsi: 'Karya mushaf naskhi dan tsuluts kontemporer yang dinilai dewan juri memiliki kehalusan anatomi huruf dan komposisi harmonis.',
-    foto: img('prestasi-kaligrafi', 800, 600)
+    foto: 'foto/prestasi/prestasi-kaligrafi.jpg'
   },
   {
     nama: 'Juara Umum Turnamen Futsal Santri Nusantara',
@@ -43,7 +44,7 @@ const PRESTASI = [
     tingkat: 'Tingkat Kabupaten/Kota',
     tahun: 2024,
     deskripsi: 'Bermain solid dan sportif sepanjang turnamen, menundukkan 16 tim peserta hingga memenangkan babak final dengan skor meyakinkan.',
-    foto: img('prestasi-futsal', 800, 600)
+    foto: 'foto/prestasi/prestasi-futsal.jpg'
   },
   {
     nama: 'Juara 1 Syarhil Qur\'an Putri Tingkat Wilayah',
@@ -52,6 +53,6 @@ const PRESTASI = [
     tingkat: 'Tingkat Provinsi',
     tahun: 2025,
     deskripsi: 'Kolaborasi tilawah syahdu, sari tilawah puitis, dan orasi ilmiah yang memikat ribuan hadirin tentang peran generasi qur\'ani.',
-    foto: img('prestasi-syarhil', 800, 600)
+    foto: 'foto/prestasi/prestasi-syarhil.jpg'
   }
 ];
