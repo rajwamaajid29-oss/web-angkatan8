@@ -8,9 +8,10 @@
      tombol, lalu lagu diputar saat intro selesai. Jika browser menolak,
      sentuhan pertama di mana saja langsung memutar lagu.
    - Setelah dimulai, lagu + posisinya disimpan di sessionStorage. Saat pindah
-     halaman, lagu terus berbunyi sampai halaman lama dilepas lalu dilanjutkan
-     langsung dari posisi terakhir di volume penuh (tanpa fade keluar/masuk),
-     jadi perpindahan menu terasa halus dan nyambung.
+     halaman, lagu terus berbunyi sampai halaman lama dilepas lalu didilanjutkan
+     dari posisi terakhir. Volume diturunkan halus saat meninggalkan halaman lama
+     dan dinaikkan halus di halaman baru (crossfade), jadi perpindahan menu
+     tidak terdengar terpotong.
    - Lagu yang filenya tidak ada dilewati; kalau semuanya gagal, pemutar
      menampilkan pesan singkat dan website tetap berjalan normal.
    ========================================================================== */
@@ -79,7 +80,8 @@
   let lastSave = 0;
   let fadeRaf = 0;
   let rafId = 0;
-  let resumeWithoutFade = false;   // lanjutan setelah pindah halaman: bunyikan langsung di volume penuh
+  let resumeFade = false;          // lanjutan setelah pindah halaman: naikkan volume halus (crossfade)
+  const RESUME_FADE = 450;         // lama fade-in di halaman baru (ms)
   const bad = new Array(LIST.length).fill(false);
 
   /* ---------- Ikon (gaya sama dengan ikon situs: garis bulat) ---------- */
@@ -342,13 +344,26 @@
     audio.muted = muted;
     if (VOL_OK) audio.volume = vol;
   }
-  function fadeIn() {
+  function fadeIn(ms) {
+    const dur = ms == null ? FADE : ms;
     cancelAnimationFrame(fadeRaf);
-    if (!VOL_OK || !FADE || muted || reduceMotion.matches) { applyVolume(); return; }
+    if (!VOL_OK || !dur || muted || reduceMotion.matches) { applyVolume(); return; }
     const t0 = performance.now();
     const step = now => {
-      const k = clamp((now - t0) / FADE, 0, 1);
+      const k = clamp((now - t0) / dur, 0, 1);
       audio.volume = vol * (k * k * (3 - 2 * k));            // kurva halus (smoothstep)
+      if (k < 1) fadeRaf = requestAnimationFrame(step);
+    };
+    fadeRaf = requestAnimationFrame(step);
+  }
+  /* Turunkan volume halus sampai senyap (dipakai sesaat sebelum pindah halaman) */
+  function fadeOut(ms) {
+    cancelAnimationFrame(fadeRaf);
+    if (!VOL_OK || !ms || muted || audio.paused || reduceMotion.matches) return;
+    const t0 = performance.now(), v0 = audio.volume;
+    const step = now => {
+      const k = clamp((now - t0) / ms, 0, 1);
+      audio.volume = v0 * (1 - k * k * (3 - 2 * k));
       if (k < 1) fadeRaf = requestAnimationFrame(step);
     };
     fadeRaf = requestAnimationFrame(step);
@@ -515,9 +530,9 @@
     if (loadedIndex !== index) load(index, 0);
     wantPlay = true;
     const i = index;
-    const instant = resumeWithoutFade;   // lanjutan lintas halaman: jangan fade-in, langsung penuh
-    resumeWithoutFade = false;
-    if (!instant && VOL_OK && FADE && !muted && !reduceMotion.matches) audio.volume = 0;
+    const fadeMs = resumeFade ? RESUME_FADE : FADE;   // lanjutan lintas halaman: fade-in lebih singkat
+    resumeFade = false;
+    if (VOL_OK && fadeMs && !muted && !reduceMotion.matches) audio.volume = 0;
     let p;
     try { p = audio.play(); } catch (e) { p = null; }
     render();
@@ -525,7 +540,7 @@
       p.then(() => {
         if (i !== index) return;
         disarmGesture();
-        if (instant) applyVolume(); else fadeIn();
+        fadeIn(fadeMs);
         save(true);
       }).catch(err => {
         if (i !== index) return;
@@ -719,10 +734,9 @@
   }
 
   /* ---------- Simpan saat pindah halaman ---------- */
-  /* Pindah halaman tetap mulus untuk telinga: lagu TIDAK di-fade-out dan tidak
-     dipotong lebih awal. Audio terus berbunyi sampai halaman lama dilepas, lalu
-     di halaman baru langsung dilanjutkan dari posisi yang sudah dikompensasi
-     (tanpa fade-in). Halaman tetap memudar secara visual lewat css/layout.css.
+  /* Pindah halaman dibuat mulus untuk telinga: volume turun halus saat halaman
+     lama memudar keluar, lalu di halaman baru lagu dilanjutkan dari posisi yang
+     sudah dikompensasi dengan fade-in singkat (crossfade). Halaman tetap memudar secara visual lewat css/layout.css.
      Tautan juga di-prefetch saat disentuh/di-hover supaya halaman berikutnya
      terbuka lebih cepat dan jeda suara makin pendek. */
   const LEAVE_MS = 260;   // = lama halaman memudar keluar (css/layout.css)
@@ -759,12 +773,14 @@
     e.preventDefault();
     leaving = true;
     document.documentElement.classList.add('pt-leave');     // halaman memudar keluar (lihat css/layout.css)
+    fadeOut(LEAVE_MS);                                      // lagu ikut mengecil halus, tidak terpotong tiba-tiba
     const go = () => {
       save(true);
       location.href = u.href;
       setTimeout(() => {                                    // navigasi batal/gagal: kembalikan tampilan
         leaving = false;
         document.documentElement.classList.remove('pt-leave');
+        applyVolume();                                      // batal pindah: volume kembali normal
       }, 2500);
     };
     setTimeout(go, LEAVE_MS);                               // lagu tetap berbunyi sampai halaman berganti
@@ -799,7 +815,7 @@
         try { audio.currentTime = resumeAt; } catch (err) { /* diatur lagi saat metadata siap */ }
         renderProgress();
       }
-      if (T.playing) { resumeWithoutFade = true; requestPlay(); }
+      if (T.playing) { resumeFade = true; requestPlay(); }
     }
   });
 
@@ -817,7 +833,7 @@
     const resumeAt = (+S.time || 0) + Math.min(elapsed, 30);   // kompensasi jeda pindah halaman
     load(index, resumeAt);
     if (S.playing) {
-      resumeWithoutFade = !!S.adv;                             // lanjutan lintas halaman: langsung penuh
+      resumeFade = !!S.adv;                                    // lanjutan lintas halaman: fade-in halus
       requestPlay();
     }
   }

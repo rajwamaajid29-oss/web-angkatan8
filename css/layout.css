@@ -540,7 +540,6 @@ main > section[id] { scroll-margin-top: calc(var(--nav-h) - 8px); }
   .gallery-item:focus-visible .gallery-img-box img { transform: scale(1.06); }
   .gallery-item:hover .gallery-overlay,
   .gallery-item:focus-visible .gallery-overlay { opacity: 1; }
-  .grid-gallery:hover .gallery-item:not(:hover) { filter: brightness(0.78) saturate(0.75); }
 }
 /* layar sentuh: foto sedikit "tertekan" saat disentuh */
 @media (hover: none), (pointer: coarse) {

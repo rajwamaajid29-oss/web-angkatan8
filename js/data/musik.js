@@ -33,6 +33,7 @@ const MUSIK = {
 
   lagu: [
     { judul: 'The Best of Both Worlds', artis: 'Hannah Montana', file: 'audio/best-of-both-worlds-hannah-montana.mp3' },
+    { judul: 'Laut Tinggal Genangan', artis: 'The Skit', file: 'audio/laut-tinggal-genangan.mp3' },
     { judul: 'Lebih Baik', artis: 'CJR', file: 'audio/lebih-baik-cjr.mp3' },
     { judul: 'Monokrom', artis: 'Tulus', file: 'audio/monokrom-tulus.mp3' },
   ]

@@ -172,3 +172,38 @@ tag `<link>` / `<script>` di file HTML (misalnya `style.css?v=4` jadi `?v=5`).
 - Setelah mengubah file `.js` / `.css`, naikkan angka `?v=` di semua file `.html` (sekarang `?v=30`)
   supaya browser tidak memakai versi lama dari cache.
 - Halaman Organisasi hanya menampilkan bagan struktur (tanpa popup). Foto & nama OSIS di `js/data/osis.js` masih placeholder, ganti sesuai pengurus asli.
+
+
+---
+
+## Catatan penggabungan (web-angkatan8 + web-angkatan8-redesign)
+
+Aturan pembagian:
+
+| Bagian | Sumber |
+|---|---|
+| Desain menyeluruh (warna, font, layout, semua halaman) | `web-angkatan8.zip` |
+| Animasi & efek hover | `web-angkatan8-redesign.zip` → `css/motion.css`, `js/motion.js` |
+| Desain halaman Perjalanan (`#perjalanan`) | `web-angkatan8-redesign.zip` → bagian 3 di `css/motion.css` |
+| Foto (versi sudah dikompres) & `js/data/galeri.js` (ukuran foto yang benar) | `web-angkatan8-redesign.zip` |
+
+- `css/premium.css` & `js/premium.js` milik redesign **tidak dipakai langsung**, karena isinya
+  bercampur dengan desain umum (palet midnight/ivory, font, masonry galeri, dll). Bagian animasi,
+  hover, dan Perjalanan dipisahkan ke `motion.css` / `motion.js`.
+- Token warna/font redesign hanya berlaku di dalam `#perjalanan`, jadi section lain tidak terpengaruh.
+- Untuk membatalkan semua animasi redesign: hapus `<link ... motion.css>` dan `<script ... motion.js>` di tiap halaman.
+
+### Pembaruan 2
+- Halaman **Organisasi** memakai desain penuh redesign (`organisasi.html` + `css/premium.css`, hanya dimuat di halaman ini).
+- Garis progres scroll di navbar dihapus.
+- Perjalanan: semua foto dimuat di awal (tanpa lazy-load), animasi foto & teks muncul bersamaan tanpa jeda; hover tab tahun menyala putih seperti menu navbar.
+- Perbaikan bug: setelah lightbox foto ditutup, fokus tidak lagi tertinggal di foto (caption hover tidak "nyangkut").
+
+### Pembaruan 3 (animasi lebih halus)
+- Parallax hero memakai interpolasi (lerp), jadi mengalir mengikuti scroll.
+- Efek berat (`filter`/brightness) diganti `opacity`/`transform` yang jalan di GPU; `transition: all` diganti daftar properti.
+- Reveal memakai satu mekanisme saja (tanpa tabrakan transisi + animasi); easing disatukan ke `--ease-smooth`.
+
+### Pembaruan 4 (semua hover lebih halus)
+- Durasi hover bawaan dinaikkan (`--duration-quick` 180ms → 320ms) dan easing disatukan.
+- Elemen yang tadinya tanpa transisi (tombol, tab, chip, panah lightbox, dll.) kini punya transisi masuk & keluar.

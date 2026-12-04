@@ -42,6 +42,7 @@ $('#hStats').innerHTML = statsData.map(([v, l, c]) => `
 `).join('');
 
 /* Slideshow */
+const SLIDE_MS = 6500; // jeda antar foto hero (ms)
 let si = 0;
 let timer = null;
 const n = A.slides.length;
@@ -59,9 +60,10 @@ function showSlide(i) {
   $$('#slides img').forEach((e, k) => e.classList.toggle('on', k === si));
   $$('#dots button').forEach((e, k) => e.classList.toggle('on', k === si));
   clearInterval(timer);
-  timer = setInterval(() => showSlide(si + 1), 3000);
+  timer = setInterval(() => showSlide(si + 1), SLIDE_MS);
 }
 
+$('#dots').style.setProperty('--slide-ms', SLIDE_MS + 'ms');
 $('#dots').onclick = e => {
   if (e.target.dataset.i) showSlide(+e.target.dataset.i);
 };
@@ -169,6 +171,8 @@ $('#cerita').innerHTML = A.cerita.map(c => `<p>${esc(c)}</p>`).join('');
 
 /* 3. Perjalanan (Timeline Interaktif) */
 let activeTimelineYear = 0;
+/* Muat semua foto perjalanan di awal supaya langsung tampil saat tab diganti */
+A.perjalanan.forEach(p => p.fotos.forEach(f => { new Image().src = f; }));
 
 function renderTimelineNav() {
   const nav = $('#timelineNav');
@@ -184,6 +188,7 @@ function renderTimelineNav() {
 
 const TL_ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
+let tlSeen = false; /* animasi pertama baru jalan saat section Perjalanan terlihat */
 function showTimelineItem(idx, focusTab) {
   const total = A.perjalanan.length;
   activeTimelineYear = Math.max(0, Math.min(total - 1, idx));
@@ -194,7 +199,7 @@ function showTimelineItem(idx, focusTab) {
   box.classList.remove('swap');
   box.innerHTML = `
     <div class="timeline-photos">
-      ${p.fotos.map((f, i) => `<img src="${f}" alt="${esc(p.judul)} - foto ${i + 1}" loading="lazy" data-i="${i}" tabindex="0" role="button" aria-label="Perbesar foto ${i + 1}: ${esc(p.judul)}">`).join('')}
+      ${p.fotos.map((f, i) => `<img src="${f}" alt="${esc(p.judul)} - foto ${i + 1}" loading="eager" decoding="sync" data-i="${i}" tabindex="0" role="button" aria-label="Perbesar foto ${i + 1}: ${esc(p.judul)}">`).join('')}
     </div>
     <div class="timeline-panel-info">
       <span class="timeline-badge">${esc(p.highlight)}</span>
@@ -211,7 +216,7 @@ function showTimelineItem(idx, focusTab) {
     </div>
   `;
   void box.offsetWidth;
-  if (!REDUCE) box.classList.add('swap');
+  if (!REDUCE && tlSeen) box.classList.add('swap');
 }
 
 $('#timelineNav').onclick = e => {
@@ -252,6 +257,14 @@ $('#timelineDisplay').onkeydown = e => {
 };
 
 showTimelineItem(0);
+{
+  const sec = $('#perjalanan');
+  const start = () => { tlSeen = true; $('#timelineDisplay').classList.add('swap'); };
+  if (REDUCE || !('IntersectionObserver' in window)) tlSeen = true;
+  else new IntersectionObserver((es, ob) => {
+    if (es.some(e => e.isIntersecting)) { ob.disconnect(); start(); }
+  }, { threshold: 0.25 }).observe(sec);
+}
 
 /* 4. Wali Kelas */
 $('#waliGrid').innerHTML = WALI.map((w, i) => `
@@ -410,7 +423,7 @@ html($('#gGrid'), previewList.map((g, i) => `
     <div class="gallery-img-box">
       <img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" onerror="this.onerror=null;this.src=avatar(this.alt)">
     </div>
-    <div class="gallery-overlay"></div>
+    <div class="gallery-overlay">${GALERI_CAP(g)}</div>
   </div>
 `).join(''));
 

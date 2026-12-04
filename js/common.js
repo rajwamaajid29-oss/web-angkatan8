@@ -53,6 +53,9 @@ const fokusStyle = m => {
   return ` style="--fx:${+f.x || 50}%;--fy:${+f.y || 20}%;--fz:${+f.zoom || 1};--fty:${+f.geser || 0}%"`;
 };
 
+/* Caption hover untuk foto galeri (dipakai Beranda & halaman Galeri) */
+const GALERI_CAP = g => `<span class="g-cap"><b>${esc(g.caption)}</b>${g.kategori ? `<span>${esc(g.kategori)}</span>` : ''}</span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>`;
+
 /* Signature SVG: Rub el Hizb (Bintang 8 Islami) */
 const STAR_SVG = `<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 3.6 4.4-.8.8 4.4 3.6 2.6-3.6 2.6-.8 4.4-4.4-.8-2.6 3.6-2.6-3.6-4.4.8-.8-4.4-3.6-2.6 3.6-2.6.8-4.4 4.4.8z"/></svg>`;
 
